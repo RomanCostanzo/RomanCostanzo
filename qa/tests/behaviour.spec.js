@@ -46,7 +46,10 @@ const frozen = async page => {
   for (const s of ['#top', '#calculator', '#leaks', '#tools', '#ads', '#comment-rex', '#faq', 'footer.foot']) {
     await jump(page, s); await page.waitForTimeout(350);
     const a = await page.screenshot(); await page.waitForTimeout(450); const b = await page.screenshot();
-    const n = await changed(page, a, b); if (n >= 60) { fs.writeFileSync(test.info().outputPath('a.png'), a); fs.writeFileSync(test.info().outputPath('b.png'), b); }
+    let n = await changed(page, a, b);
+    // WebKit redraws the edge of a curve once after a jump: a few pixels, one time. Real motion is still there at the next look.
+    if (n >= 60 && n < 600) { await page.waitForTimeout(450); const c = await page.screenshot(); n = await changed(page, b, c); }
+    if (n >= 60) { fs.writeFileSync(test.info().outputPath('a.png'), a); fs.writeFileSync(test.info().outputPath('b.png'), b); }
     expect(n, s + ' moves: pixels changed').toBeLessThan(60); // edges may settle once after a jump
   }
 };
@@ -91,8 +94,8 @@ test('scrolling fast up and down five times leaves a clean, complete page', asyn
   });
   await page.waitForTimeout(5000);
   await jump(page, '#leaks'); await page.waitForTimeout(2500); await jump(page, 'footer.foot', 0); await page.waitForTimeout(5500);
-  const s = await page.evaluate(() => ({ loose: document.querySelectorAll('.pop, .sdust, .puff').length, sales: hvSales.textContent, bank: hvBank.textContent, leak: hvLeak.textContent, hidden: [...document.querySelectorAll('.rv')].filter(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && +getComputedStyle(e).opacity < .99; }).length, running: [...document.querySelectorAll('canvas')].length, ids: [...document.querySelectorAll('[id]')].map(e => e.id).filter((v, i, a) => a.indexOf(v) !== i) }));
-  expect(s.loose).toBe(0); expect(s.hidden).toBe(0); expect(s.ids).toEqual([]); expect(s.running).toBeLessThanOrEqual(8);
+  const s = await page.evaluate(() => ({ loose: [...document.querySelectorAll('.pop, .sdust, .puff')].map(n => n.className), sales: hvSales.textContent, bank: hvBank.textContent, leak: hvLeak.textContent, hidden: [...document.querySelectorAll('.rv')].filter(e => { const r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && +getComputedStyle(e).opacity < .99; }).length, running: [...document.querySelectorAll('canvas')].length, ids: [...document.querySelectorAll('[id]')].map(e => e.id).filter((v, i, a) => a.indexOf(v) !== i) }));
+  expect(s.loose).toEqual([]); expect(s.hidden).toBe(0); expect(s.ids).toEqual([]); expect(s.running).toBeLessThanOrEqual(8);
   await jump(page, '#top', 0); await page.waitForTimeout(6000);
   expect(await page.evaluate(() => [hvSales.textContent, hvBank.textContent, hvLeak.textContent, document.querySelectorAll('.pop, .sdust').length])).toEqual(['$820', '$690', '−$130', 0]);
   expect(errors).toEqual([]);

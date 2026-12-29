@@ -1,0 +1,46 @@
+{
+ "runs": [
+  {
+   "perf": 100,
+   "a11y": 100,
+   "best": 100,
+   "seo": 100,
+   "LCP": 1.2,
+   "FCP": 1.2,
+   "CLS": 0,
+   "TBT": 21,
+   "KB": 309
+  },
+  {
+   "perf": 100,
+   "a11y": 100,
+   "best": 100,
+   "seo": 100,
+   "LCP": 1.2,
+   "FCP": 1.2,
+   "CLS": 0,
+   "TBT": 74,
+   "KB": 309
+  },
+  {
+   "perf": 100,
+   "a11y": 100,
+   "best": 100,
+   "seo": 100,
+   "LCP": 1.2,
+   "FCP": 1.2,
+   "CLS": 0,
+   "TBT": 16,
+   "KB": 309
+  }
+ ],
+ "version": "13.9.1",
+ "notes": [
+  "first-contentful-paint 0.99 1.2 s",
+  "max-potential-fid 0.97 90 ms",
+  "interactive 0.96 3.0 s",
+  "image-delivery-insight 0.5 Est savings of 70 KiB",
+  "network-dependency-tree-insight 0 ",
+  "render-blocking-insight 0 Est savings of 410 ms"
+ ]
+}

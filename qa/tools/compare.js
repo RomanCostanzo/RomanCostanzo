@@ -11,6 +11,6 @@ const N=path.join(__dirname,'../node_modules/');
    await p.goto(s.url+u);await p.waitForTimeout(900);
    await p.addStyleTag({content:'video{visibility:hidden}.dust{display:none}'});
    shots.push(await p.screenshot({fullPage:true}));await c.close()}
-  fs.writeFileSync(`/tmp/claude-0/s/502051515955/scratchpad/c${w}a.png`,shots[0]);fs.writeFileSync(`/tmp/claude-0/s/502051515955/scratchpad/c${w}b.png`,shots[1]);
+  fs.writeFileSync(`${require('os').tmpdir()}/c${w}a.png`,shots[0]);fs.writeFileSync(`${require('os').tmpdir()}/c${w}b.png`,shots[1]);
   console.log(w,'identical bytes:',shots[0].equals(shots[1]))}));
  await b.close();s.close()})();

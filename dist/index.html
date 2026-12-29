@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Roman Empire Etsy tools</title>
+<meta name="description" content="Your Etsy profit is lying. Rex, the golden owl of Roman Empire, finds where your money goes and helps you price every listing right.">
+<link rel="canonical" href="https://romanempiretools.netlify.app/">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="assets/icon-192.e890a264.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.e890a264.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roman Empire">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://romanempiretools.netlify.app/">
+<meta property="og:title" content="Roman Empire Etsy tools">
+<meta property="og:description" content="Your Etsy profit is lying. Rex, the golden owl of Roman Empire, finds where your money goes and helps you price every listing right.">
+<meta property="og:image" content="https://romanempiretools.netlify.app/assets/social-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Rex the golden owl with a magnifying glass above a cracked aqueduct of gold coins">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Roman Empire Etsy tools">
+<meta name="twitter:description" content="Your Etsy profit is lying. Rex, the golden owl of Roman Empire, finds where your money goes and helps you price every listing right.">
+<meta name="twitter:image" content="https://romanempiretools.netlify.app/assets/social-cover.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Roman Empire","url":"https://romanempiretools.netlify.app/","logo":"https://romanempiretools.netlify.app/assets/icon-192.e890a264.png","sameAs":["https://www.instagram.com/romanempiretools/","https://www.tiktok.com/@romanempiretools"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What exactly do I get?","acceptedAnswer":{"@type":"Answer","text":"The Etsy Seller Profit & Pricing OS, Rex Edition: a spreadsheet for Google Sheets and Excel that shows your real profit per order with Etsy fees built in, plus the Money Leak Finder, pricing for your target profit and one Rex File Review. The Money Leak Finder checks up to 30 products and assumes 1 unit per sale. It doesn't calculate Offsite Ads or currency conversion, so add those as costs. Type in the yellow cells and leave the green formula cells alone."}},{"@type":"Question","name":"Do I need Excel?","acceptedAnswer":{"@type":"Answer","text":"No. It works in Google Sheets, which is free, and in Excel."}},{"@type":"Question","name":"Why $19 on Etsy and $29 on Gumroad?","acceptedAnswer":{"@type":"Answer","text":"Etsy launch price $19 until Jan 31, 2027. Full price $29 (Gumroad now, Etsy after). Same file. USD. If you see euros, that is conversion plus VAT where required. It is not a second price."}},{"@type":"Question","name":"What is a Rex Check?","acceptedAnswer":{"@type":"Answer","text":"It's free, for sellers who haven't bought. Send 3 numbers: your sales, what reached your bank, and your costs. Rex names your single biggest leak. No file, no password."}},{"@type":"Question","name":"What is a Rex File Review?","acceptedAnswer":{"@type":"Answer","text":"It's included once with the Etsy Seller Profit & Pricing OS, Rex Edition. Send your completed Money Leak Finder and you get your 3 biggest leaks and the first fixes, with a target of 3 to 5 business days. It isn't included with the free calculator or the Rex Ads Break-Even Calculator."}},{"@type":"Question","name":"Do I get fee updates?","acceptedAnswer":{"@type":"Answer","text":"Yes, for as long as Roman Empire sells and supports the workbook."}},{"@type":"Question","name":"Will this increase my profit?","acceptedAnswer":{"@type":"Answer","text":"No tool can promise that. Rex shows your real numbers so you can set prices, discounts and ads with facts instead of guesses."}},{"@type":"Question","name":"Are the calculator results exact?","acceptedAnswer":{"@type":"Answer","text":"They're estimates based on Etsy's published US fees: $0.20 listing, 6.5% transaction, 3% + $0.25 payment processing, and 15% Offsite Ads (capped at $100) when a sale comes from an ad. Sales tax, currency conversion and other countries' fees aren't included, and you can edit every rate."}}]}]}</script>
+<link rel="preload" href="assets/fonts/nunito-latin.e890a264.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin.e890a264.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(h){
+ if(location.protocol==='file:')return;
+ var still=matchMedia('(prefers-reduced-motion: reduce)').matches,seen=location.hash.length>1;
+ try{if(localStorage.getItem('re-motion')==='off')still=true;if(sessionStorage.getItem('re-intro'))seen=true;sessionStorage.setItem('re-intro','1')}catch(e){}
+ h.classList.add('js',still?'still':seen?'intro-short':'intro');
+ setTimeout(function(){if(!window.__reOK)h.classList.remove('js','intro','intro-short')},6000);
+})(document.documentElement);
+</script>
+<link rel="stylesheet" href="css/base.e890a264.css">
+<link rel="stylesheet" href="css/sections.e890a264.css">
+<link rel="stylesheet" href="css/motion.e890a264.css">
+<link rel="modulepreload" href="js/main.e890a264.js">
+<link rel="modulepreload" href="js/utils.e890a264.js">
+<link rel="modulepreload" href="js/config.js">
+<link rel="modulepreload" href="js/quality.e890a264.js">
+<link rel="modulepreload" href="js/rex.e890a264.js">
+<link rel="modulepreload" href="js/audio.e890a264.js">
+<link rel="modulepreload" href="js/coins.e890a264.js">
+<link rel="modulepreload" href="js/scroll.e890a264.js">
+<link rel="modulepreload" href="js/aqueduct.e890a264.js">
+<link rel="modulepreload" href="js/hero.e890a264.js">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 200 200"><circle class="r1" cx="100" cy="100" r="92" transform="rotate(-90 100 100)"/><circle class="r2" cx="100" cy="100" r="92"/></svg><b style="--a:0deg;--d:118px"></b><b style="--a:32deg;--d:150px"></b><b style="--a:65deg;--d:132px"></b><b style="--a:77deg;--d:118px"></b><b style="--a:109deg;--d:150px"></b><b style="--a:142deg;--d:132px"></b><b style="--a:154deg;--d:118px"></b><b style="--a:187deg;--d:150px"></b><b style="--a:219deg;--d:132px"></b><b style="--a:231deg;--d:118px"></b><b style="--a:264deg;--d:150px"></b><b style="--a:296deg;--d:132px"></b><b style="--a:308deg;--d:118px"></b><b style="--a:341deg;--d:150px"></b></div>
+
+<header class="top">
+ <a class="brand" href="#top" aria-label="Roman Empire, back to top"><img src="assets/logo-re.e890a264.webp" alt="Roman Empire logo" width="48" height="48" fetchpriority="high"></a>
+ <nav class="nav" aria-label="Sections"><a href="#calculator">Calculator</a><a href="#leaks">Money leaks</a><a href="#tools">Tools</a><a href="#ads">Ads</a><a href="#faq">FAQ</a></nav>
+ <div class="hsw">
+  <button class="ib" id="motionBtn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-off" d="M8.5 5v14M15.5 5v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path class="i-on" d="M8 5.2v13.6L19 12z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  <button class="ib" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on" title="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path class="i-on" d="M15.2 9.2c1.4 1.6 1.4 4 0 5.6M17.8 6.8c2.8 2.9 2.8 7.5 0 10.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="i-off" d="m15.4 9.6 4.8 4.8m0-4.8-4.8 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+ </div>
+ <a class="btn btn-gold sm" data-link="osEtsy" data-text="ctaHeader" href="https://www.etsy.com/listing/4641078231/etsy-profit-tracker-spreadsheet-fee" target="_blank" rel="noopener">Rex Edition · $19</a>
+ <div class="flowbar" aria-hidden="true"><b></b></div>
+</header>
+
+<main id="main" tabindex="-1">
+<section id="top" class="hero">
+ <div class="hero-pin">
+  <div class="hbg" aria-hidden="true"><div class="giant">PROFIT</div><div class="dust"></div></div>
+  <div class="hero-shake">
+  <div class="aq" aria-hidden="true"><i class="aq-far"></i><i class="aq-arch"></i><i class="aq-lip"></i><i class="aq-canal"></i><i class="aq-fade"></i></div>
+  <div class="wrap hero-grid">
+   <div class="hero-copy">
+    <p class="kick">Etsy tools by Roman Empire</p>
+    <h1 aria-label="Your Etsy profit is lying."><span class="w" style="--i:0"><span>Your</span></span> <span class="w" style="--i:1"><span>Etsy</span></span> <span class="w" style="--i:2"><span>profit</span></span> <span class="w" style="--i:3"><span>is</span></span> <span class="w" style="--i:4"><span><em>lying.</em></span></span></h1>
+    <p class="lede">Illustrative example, not a customer result: <b>$820</b> in sales, <b>$690</b> in the bank. Rex tracks down the missing <b class="neg">$130</b> and helps you price every listing with the real costs in.</p>
+    <div class="ctas">
+     <a class="btn btn-gold" data-magnet data-link="osEtsy" data-text="ctaOs" href="https://www.etsy.com/listing/4641078231/etsy-profit-tracker-spreadsheet-fee" target="_blank" rel="noopener">Get the Rex Edition · $19</a>
+     <a class="btn btn-ghost" href="#calculator">Try the free calculator</a>
+    </div>
+    <p class="offer"><span data-text="priceLine">Etsy launch price $19 until Jan 31, 2027. Full price $29 (Gumroad now, Etsy after). Same file. USD.</span><small data-text="euroLine">If you see euros, that is conversion plus VAT where required. It is not a second price.</small></p>
+    <ul class="trust"><li>Google Sheets + Excel</li><li>Instant download</li><li>14-day fix-or-refund guarantee</li></ul>
+   </div>
+   <div class="hero-visual">
+    <div class="hblob" aria-hidden="true"></div>
+    <div class="dash-scene">
+     <div class="dash-float"><div class="dash-tilt"><div class="dash" id="dash">
+      <div class="dglow" aria-hidden="true"></div>
+      <div class="panel">
+       <div class="pbar"><span class="dots"><i></i><i></i><i></i></span><span class="t">PROFIT &amp; PRICING OS</span><span class="bars"><i></i><i></i><i></i></span></div>
+       <span class="ill" data-text="exampleLabel">Illustrative example, not a customer result</span>
+       <div class="prow"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 8h12l-1.2 12H7.2L6 8z" fill="currentColor"/><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="pl">Sales</span><span class="pv" id="hvSales">$820</span><span class="st"></span></div>
+       <div class="prow" id="rowBank"><span class="ic bank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 3 8h18L12 3zM5 10h2.2v7H5zm4 0h2.2v7H9zm3.8 0H15v7h-2.2zm4 0H19v7h-2.2zM3 19h18v2H3z" fill="currentColor"/></svg></span><span class="pl">Bank payout</span><span class="pv neg" id="hvBank">$690</span><span class="st r"></span></div>
+       <div class="prow leak" id="rowLeak"><span class="ic leak"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="currentColor"/></svg></span><span class="pl">Money leak</span><span class="pv red" id="hvLeak">−$130</span><span class="st r"></span></div>
+       <div class="pfoot"><span class="ck"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Money Leak Finder: 3 leaks found</div>
+      </div>
+      <div class="chips">
+       <div class="chip"><div class="chip-in"><span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="currentColor"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fbe8ad"/></svg></span>Etsy fees <b>−$78</b></div></div>
+       <div class="chip"><div class="chip-in"><span class="ic leak"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="7" cy="7" r="2.6" fill="currentColor"/><circle cx="17" cy="17" r="2.6" fill="currentColor"/></svg></span>Discounts <b>−$32</b></div></div>
+       <div class="chip"><div class="chip-in"><span class="ic bank"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10h3l6-4v12l-6-4H4z" fill="currentColor"/><path d="M16 9c1.5 1.6 1.5 4.4 0 6M18.5 7c2.7 2.8 2.7 7.2 0 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>Ads &amp; hidden <b>−$20</b></div></div>
+      </div>
+     </div></div></div>
+    </div>
+    <div class="rex hero-rex" data-pose="point" role="img" aria-label="Rex the golden owl pointing at the profit dashboard"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" draggable="false"></div></div></div></div></div>
+   </div>
+  </div>
+  <div class="cue" aria-hidden="true">Scroll<i></i></div>
+  </div>
+ </div>
+</section>
+
+<section id="calculator" class="sec calc">
+ <div class="greca" aria-hidden="true"></div>
+ <div class="wrap">
+  <header class="sh rv"><p class="kick">Free fee calculator</p><h2>What do you really keep per order?</h2><p class="sub">Four numbers in, real profit out. Etsy's US fees are built in, and you can edit the rates.</p></header>
+  <div class="cgrid">
+   <form class="cform dcard rv" id="calcForm" autocomplete="off" novalidate lang="en-US">
+    <div class="fld"><label for="cPrice">Item price</label><div class="inp"><span>$</span><input id="cPrice" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="2" inputmode="decimal" data-min="0" data-step="0.01" value="25.00"></div></div>
+    <div class="fld"><label for="cShip">Shipping you charge <span class="hint">0 = free shipping</span></label><div class="inp"><span>$</span><input id="cShip" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="2" inputmode="decimal" data-min="0" data-step="0.01" value="0.00"></div></div>
+    <div class="fld"><span class="lb" id="lDisc">Discount or coupon</span><div class="rng"><input id="cDiscR" type="range" min="0" max="60" step="1" value="20" aria-labelledby="lDisc"><div class="inp"><input id="cDisc" type="text" maxlength="5" lang="en-US" autocomplete="off" spellcheck="false" data-dec="0" inputmode="decimal" data-min="0" data-max="100" data-step="1" value="20" aria-labelledby="lDisc"><span class="suf">%</span></div></div></div>
+    <div class="fld"><label for="cCost">Your costs per order <span class="hint">materials, packaging, label</span></label><div class="inp"><span>$</span><input id="cCost" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="2" inputmode="decimal" data-min="0" data-step="0.01" value="13.00"></div></div>
+    <label class="tog"><input id="cOff" type="checkbox"><span class="sw" aria-hidden="true"></span>This sale came from an Offsite Ad</label>
+    <details class="rates"><summary>Fee rates (US defaults)</summary>
+     <div class="rgrid">
+      <div class="fld"><label for="fTx">Transaction</label><div class="inp"><input id="fTx" type="text" maxlength="5" lang="en-US" autocomplete="off" spellcheck="false" data-dec="1" inputmode="decimal" data-step="0.1" value="6.5"><span class="suf">%</span></div></div>
+      <div class="fld"><label for="fLf">Listing fee</label><div class="inp"><span>$</span><input id="fLf" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="2" inputmode="decimal" data-step="0.01" value="0.20"></div></div>
+      <div class="fld"><label for="fPp">Processing</label><div class="inp"><input id="fPp" type="text" maxlength="5" lang="en-US" autocomplete="off" spellcheck="false" data-dec="1" inputmode="decimal" data-step="0.1" value="3"><span class="suf">%</span></div></div>
+      <div class="fld"><label for="fPf">Processing fixed</label><div class="inp"><span>$</span><input id="fPf" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="2" inputmode="decimal" data-step="0.01" value="0.25"></div></div>
+      <div class="fld"><label for="fOf">Offsite Ads</label><div class="inp"><input id="fOf" type="text" maxlength="5" lang="en-US" autocomplete="off" spellcheck="false" data-dec="1" inputmode="decimal" data-step="0.5" value="15"><span class="suf">%</span></div></div>
+      <div class="fld"><label for="fCap">Offsite cap</label><div class="inp"><span>$</span><input id="fCap" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="0" inputmode="decimal" data-step="1" value="100"></div></div>
+     </div>
+     <p class="note" style="margin-top:12px">Etsy's published US rates for 2026. Sales tax, currency conversion and other countries' fees aren't included.</p>
+    </details>
+   </form>
+   <p class="sr" id="calcLive" aria-live="polite"></p>
+   <div class="crex"><div class="cmini" aria-hidden="true"><small>You keep per order</small><b id="oKeep2">$4.65</b></div><div class="scale" id="calcScale" data-band="thin" aria-hidden="true"><svg viewBox="0 0 320 360" width="320" height="360"><defs><g id="calcCoin"><circle r="9.4" fill="#7d5a10"/><circle r="8.6" fill="#d4af37"/><circle r="6.9" fill="#a8740a"/><circle r="6.3" fill="#ffd56b"/><path d="M2.4-2.3C1.5-3.4-2.3-3.5-2.3-1.6-2.3.3 2.5-.3 2.5 1.8 2.5 3.6-1.6 3.5-2.6 2.2M0-4.6V4.6" fill="none" stroke="#a8740a" stroke-width="1.7" stroke-linecap="round"/></g></defs><circle class="disc" cx="160" cy="172" r="160"/><g class="post"><path class="g3" d="M60 346h200v14H60z"/><path class="g1" d="M60 346h200v5H60z"/><path class="m2" d="M92 332h136v14H92z"/><path class="m1" d="M92 332h136v5H92z"/><rect class="m2" x="116" y="318" width="88" height="14" rx="7"/><rect class="m1" x="116" y="318" width="88" height="7" rx="3.5"/><path class="m1" d="M143 108h34l5 210h-44z"/><path class="m2" d="M168 108h9l5 210h-11z"/><path class="fl" d="M150 116 147 312M157 116 156.1 312M164 116 165.2 312"/><rect class="g3" x="139" y="104" width="42" height="7" rx="3.5"/><path class="g3" d="M126 90h68l-15 15h-38z"/><path class="g1" d="M120 82h80v9h-80z"/><path class="g3" d="M120 88h80v3h-80zM154 60h12v22h-12z"/><path class="g1" d="M154 7h12l-6 9z"/></g><g id="sBeam" transform="translate(160 70) rotate(-7.6)"><path class="ndl" d="M-5-8 0-49 5-8z"/><path class="beam" d="M-94-4Q-44-7 0-13 44-7 94-4V4Q44 7 0 13-44 7-94 4z"/><path class="bmh" d="M-90-1Q-44-4-16-8"/><path class="bmh" d="M90-1Q44-4 16-8"/><circle class="knob" cx="-97" r="6.5"/><circle class="knob" cx="97" r="6.5"/></g><g id="sPanL" transform="translate(77.5 81)"><path class="str" d="M0 0-46 114M0 0 46 114M0 0V114"/><g class="pile"><use href="#calcCoin" x="17" y="80"/><use href="#calcCoin" x="-17" y="80"/><use href="#calcCoin" x="0" y="80"/><use href="#calcCoin" x="25.5" y="94" class="on"/><use href="#calcCoin" x="-25.5" y="94" class="on"/><use href="#calcCoin" x="8.5" y="94" class="on"/><use href="#calcCoin" x="-8.5" y="94" class="on"/><use href="#calcCoin" x="34" y="108" class="on"/><use href="#calcCoin" x="-34" y="108" class="on"/><use href="#calcCoin" x="17" y="108" class="on"/><use href="#calcCoin" x="-17" y="108" class="on"/><use href="#calcCoin" x="0" y="108" class="on"/></g><g class="landed on" id="sLanded"><use href="#calcCoin" transform="translate(0 99) scale(1.35)"/></g><path class="bowl" d="M-50 113C-47 134-26 142 0 142S47 134 50 113Z"/><path class="bs" d="M50 113C47 134 26 142 0 142 22 137 32 128 34 113Z"/><path class="bh" d="M-38 121C-34 129-26 133-17 135"/><rect class="rim" x="-54" y="109" width="108" height="8" rx="4"/><circle class="hook" r="5"/></g><g id="sPanR" transform="translate(242.5 59)"><path class="str" d="M0 0-46 114M0 0 46 114M0 0V114"/><g class="wgt" id="sWeight" style="transform:translateY(113px) scale(.87)"><circle class="wr" cy="-55" r="8"/><path class="wb" d="M-27 3-21-43Q-20-49-14-49H14Q20-49 21-43L27 3z"/><path class="wl" d="M-22 0-17-41Q-16-45-12-45H-4L-8 0z"/><path class="wm" d="M-23-26H23M-24-18H24"/></g><g class="pile"><use href="#calcCoin" x="8.5" y="95"/><use href="#calcCoin" x="-25.5" y="95"/><use href="#calcCoin" x="25.5" y="95"/><use href="#calcCoin" x="0" y="108"/><use href="#calcCoin" x="-17" y="108"/><use href="#calcCoin" x="17" y="108"/><use href="#calcCoin" x="-34" y="108"/><use href="#calcCoin" x="34" y="108" class="on"/></g><path class="bowl" d="M-50 113C-47 134-26 142 0 142S47 134 50 113Z"/><path class="bs" d="M50 113C47 134 26 142 0 142 22 137 32 128 34 113Z"/><path class="bh" d="M-38 121C-34 129-26 133-17 135"/><rect class="rim" x="-54" y="109" width="108" height="8" rx="4"/><circle class="hook" r="5"/></g><circle class="med" cx="160" cy="70" r="17"/><circle class="gem" cx="160" cy="70" r="10"/><path class="gs" d="M154.5 67.5A6 6 0 0 1 158.5 64.3"/></svg></div><div class="rex mir" id="calcRex" data-pose="calc" data-mood="thin" role="img" aria-label="Rex reacting to your profit"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div></div>
+   <div class="cout rv" style="--d:.1s"><div class="paper"><div class="receipt">
+    <div class="rhead"><span class="dots"><i></i><i></i><i></i></span>YOUR PROFIT PER ORDER<span class="bars"><i></i><i></i><i></i></span></div>
+    <div class="keep"><div><small>You keep per order</small><div class="big" id="oKeep">$4.65</div></div><div class="mg"><span>Margin</span><b id="oMargin">23.2%</b></div></div>
+    <div class="stack" aria-hidden="true"><i class="f" id="bF"></i><i class="c" id="bC" style="transform:scaleX(.8825)"></i><i class="k" id="bK" style="transform:scaleX(.2325)"></i></div>
+    <div class="legend"><span style="--c:var(--green)">You keep</span><span style="--c:#8f887b">Your costs</span><span style="--c:var(--gold)">Etsy fees</span></div>
+    <div class="verdict"><span class="stamp v-thin" id="oStamp">THIN MARGIN</span><p class="say" id="oSay">Rex: you keep $4.65. One more coupon and it's gone.</p></div>
+    <ul class="lines">
+     <li>Buyer pays <b id="oTotal">$20.00</b></li>
+     <li>Etsy fees <b id="oFees">−$2.35</b></li>
+     <li class="sub">Listing <b id="oLf">$0.20</b></li>
+     <li class="sub">Transaction <b id="oTx">$1.30</b></li>
+     <li class="sub">Payment processing <b id="oPp">$0.85</b></li>
+     <li class="sub" id="liOff" hidden>Offsite Ads <b id="oOff">$0.00</b></li>
+     <li>Your costs <b id="oCost">−$13.00</b></li>
+     <li class="gift">Discount, already taken off above <b id="oGift">$5.00</b></li>
+    </ul>
+    <p class="exn"><span id="oGiftNote">The $5.00 discount is already inside the $20.00 the buyer pays. Don't subtract it twice. </span>The default fees are US rates. They change in other countries.</p>
+    <div class="target"><span id="oTarget">List at <b>$27.79</b> to keep a 30% margin with this discount.</span>
+     <div class="rng"><input id="cTm" type="range" min="10" max="60" step="1" value="30" aria-label="Target margin"><output id="oTm" for="cTm" aria-live="off">30%</output></div></div>
+   </div></div><i class="redge" aria-hidden="true"></i></div>
+  </div>
+ </div>
+</section>
+
+<section id="leaks" class="sec leaks">
+ <div class="greca" aria-hidden="true"></div>
+ <div class="leaks-pin wrap">
+  <div class="lhead">
+   <header class="sh rv"><p class="kick">Money Leak Finder</p><h2>Rex opened the case: three leaks.</h2><p class="sub">Illustrative example, not a customer result: a shop with $820 in sales and $690 in the bank.</p></header>
+   <div class="ltotal rv" style="--d:.1s"><div><small>Found so far</small><b id="leakTotal">−$130</b></div><span class="of">of −$130</span><small class="exl" data-text="exampleLabel">Illustrative example, not a customer result</small></div>
+  </div>
+  <div class="lbody">
+   <div class="lrex"><div class="rex" id="leakRex" data-pose="lens" role="img" aria-label="Rex the detective with a magnifying glass"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div></div>
+   <div class="cases">
+    <article class="case" data-amt="78"><div class="case-in" id="leak1"><span class="tag">Leak 1</span><h3>Etsy fees stack up</h3><div class="arow"><span class="exl" data-text="exampleLabel">Illustrative example, not a customer result</span><div class="amt">−$78</div></div><p>Listing fee, 6.5% transaction fee and payment processing on every order. Small per sale, big per month.</p><p class="fix"><b>Rex fix:</b> the Profit &amp; Pricing OS puts Etsy fees into the numbers for each order.</p></div><i class="glow" aria-hidden="true"></i><div class="door dl" aria-hidden="true"><div class="df"><b></b><b></b><b></b></div></div><div class="door dr" aria-hidden="true"><div class="df"><b></b><b></b><b></b></div></div><button class="seal" type="button" aria-expanded="false" aria-controls="leak1" aria-label="LEAK 1, open"><span class="seal-in"><span class="qm">?</span>LEAK 1</span></button></article>
+    <article class="case" data-amt="32"><div class="case-in" id="leak2"><span class="tag">Leak 2</span><h3>Discounts eat the margin</h3><div class="arow"><span class="exl" data-text="exampleLabel">Illustrative example, not a customer result</span><div class="amt">−$32</div></div><p>A coupon comes straight out of your profit, and Etsy still charges fees on what's left.</p><p class="fix"><b>Rex fix:</b> the safe sale price shows how far you can discount and still profit.</p></div><i class="glow" aria-hidden="true"></i><div class="door dl" aria-hidden="true"><div class="df"><b></b><b></b><b></b></div></div><div class="door dr" aria-hidden="true"><div class="df"><b></b><b></b><b></b></div></div><button class="seal" type="button" aria-expanded="false" aria-controls="leak2" aria-label="LEAK 2, open"><span class="seal-in"><span class="qm">?</span>LEAK 2</span></button></article>
+    <article class="case" data-amt="20"><div class="case-in" id="leak3"><span class="tag">Leak 3</span><h3>Ads &amp; hidden costs</h3><div class="arow"><span class="exl" data-text="exampleLabel">Illustrative example, not a customer result</span><div class="amt">−$20</div></div><p>Offsite Ads fees, Etsy Ads clicks, packaging and labels that never make it into the price.</p><p class="fix"><b>Rex fix:</b> enter them as costs in the workbook, so they count in your real profit.</p></div><i class="glow" aria-hidden="true"></i><div class="door dl" aria-hidden="true"><div class="df"><b></b><b></b><b></b></div></div><div class="door dr" aria-hidden="true"><div class="df"><b></b><b></b><b></b></div></div><button class="seal" type="button" aria-expanded="false" aria-controls="leak3" aria-label="LEAK 3, open"><span class="seal-in"><span class="qm">?</span>LEAK 3</span></button></article>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="tools" class="sec">
+ <div class="greca" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="thead">
+   <header class="sh rv"><p class="kick">Roman Empire tools</p><h2>Pick your tool. Price with confidence.</h2><p class="sub">Instant digital downloads. Start free, or get the full Rex Edition.</p></header>
+   <div class="rex trex" data-pose="present" role="img" aria-label="Rex presenting the Roman Empire tools"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div>
+  </div>
+  <div class="tgrid">
+   <div class="tw feat rv"><div class="tool"><div class="tool-in">
+    <div class="mini sheet" aria-hidden="true"><div class="t-scrn"><div class="h"><i></i><i></i><i></i></div><div class="r">Buyer pays <b>$22.23</b></div><div class="r">Etsy fees <b>−$2.56</b></div><div class="r">Your costs <b>−$13.00</b></div><div class="r g">You keep <b>$6.67</b></div></div><div class="t-deck"></div></div>
+    <h3 data-text="productName">Etsy Seller Profit &amp; Pricing OS, Rex Edition</h3>
+    <div class="price"><b data-text="priceOs">$19</b><span>on Etsy</span></div>
+    <p class="offer"><span data-text="priceLine">Etsy launch price $19 until Jan 31, 2027. Full price $29 (Gumroad now, Etsy after). Same file. USD.</span><small data-text="euroLine">If you see euros, that is conversion plus VAT where required. It is not a second price.</small></p>
+    <ul class="feats"><li>Real profit per order with Etsy fees built in</li><li>Money Leak Finder for up to 30 products</li><li>One Rex File Review: send your completed Money Leak Finder, get your 3 biggest leaks and first fixes. Target: 3 to 5 business days</li><li>Ads spend log (the Rex Ads Break-Even Calculator is a separate product)</li><li>The price that keeps your target profit</li><li>Google Sheets + Excel, instant download</li><li>14-day guarantee: file fixed or order refunded</li></ul>
+    <div class="tctas"><a class="btn btn-gold" data-link="osEtsy" data-text="ctaOsEtsy" href="https://www.etsy.com/listing/4641078231/etsy-profit-tracker-spreadsheet-fee" target="_blank" rel="noopener">Get it on Etsy · $19</a><a class="btn btn-ghost" data-link="osGumroad" data-text="ctaOsGumroad" href="https://romancostanzo.gumroad.com/l/sgxngr" target="_blank" rel="noopener">Gumroad · $29</a></div>
+   </div></div></div>
+   <div class="tw rv" style="--d:.12s"><div class="tool"><div class="tool-in">
+    <div class="mini gdial" aria-hidden="true"><svg viewBox="0 0 240 152" width="240" height="152"><path d="M34 138h172l8 14H26z" fill="#8f6a14"/><path d="M10 122a110 110 0 0 1 220 0v12a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z" fill="#d4af37"/><path d="M12.5 121a107.5 107.5 0 0 1 107.5-106.5" fill="none" stroke="#ffd56b" stroke-width="4" stroke-linecap="round"/><path d="M10 129h220v5a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z" fill="#a8740a"/><path d="M20 126a100 100 0 0 1 200 0z" fill="#fdfbf6" stroke="#5a420d" stroke-width="2.5"/><g transform="translate(120 122)"><g class="t-seg"><path d="M-82 -0A82 82 0 0 1 -32 -75.5" stroke="#e5483a" stroke-width="30" fill="none"/><text transform="rotate(-57)" y="-77">OFF</text></g><g class="t-seg"><path d="M-28 -77.1A82 82 0 0 1 28 -77.1" stroke="#e8b01c" stroke-width="30" fill="none"/><text transform="rotate(0)" y="-77">TEST</text></g><g class="t-seg"><path d="M32 -75.5A82 82 0 0 1 82 -0" stroke="#2fb463" stroke-width="30" fill="none"/><text transform="rotate(57)" y="-77">ON</text></g><path d="M-60.1 -10.6L-55.1 -9.7M-52.8 -30.5L-48.5 -28M-39.2 -46.7L-36 -42.9M-20.9 -57.3L-19.2 -52.6M0 -61L0 -56M20.9 -57.3L19.2 -52.6M39.2 -46.7L36 -42.9M52.8 -30.5L48.5 -28M60.1 -10.6L55.1 -9.7" stroke="#16161a" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/><g class="t-ndl" transform="rotate(57)"><path d="M-5 12-1.5-63h3L5 12z" fill="#16161a" stroke="#16161a" stroke-width="2" stroke-linejoin="round"/></g><circle r="12" fill="#e8b01c" stroke="#8f6a14" stroke-width="3"/><path d="M-6-3a7 7 0 0 1 6-4" fill="none" stroke="#fff6e0" stroke-width="2.5" stroke-linecap="round"/></g></svg></div>
+    <div class="badges"><span class="badge">Etsy Ads</span></div>
+    <h3>Rex Ads Break-Even Calculator</h3>
+    <div class="price"><b data-text="priceAds">$9.99</b><span>on Etsy</span></div>
+    <p class="only" data-text="adsCard">Rex Ads Break-Even Calculator, $9.99. Not the Profit &amp; Pricing OS. Break-even ROAS, max CPC, and an ads verdict only. No Rex File Review.</p>
+    <ul class="feats"><li>Your break-even ROAS before you spend</li><li>The max cost per click you can afford</li><li>A clear verdict: ADS ON, TEST SMALL or OFF</li><li>The Profit &amp; Pricing OS has an Ads spend log, but it does not include this calculator</li></ul>
+    <div class="tctas"><a class="btn btn-gold" data-link="adsEtsy" data-text="ctaAds" href="https://www.etsy.com/listing/4642688726/etsy-ads-break-even-calculator-roas-max" target="_blank" rel="noopener">Get it on Etsy · $9.99</a></div>
+   </div></div></div>
+   <div class="tw rv" style="--d:.24s"><div class="tool"><div class="tool-in">
+    <div class="mini calc2" aria-hidden="true"><svg viewBox="0 0 240 152" width="240" height="152"><rect x="14" y="12" width="212" height="140" rx="20" fill="#8f6a14"/><rect x="14" y="4" width="212" height="142" rx="20" fill="#e8b01c"/><path d="M17 34V25a18 18 0 0 1 18-18h170a18 18 0 0 1 18 18v9" fill="none" stroke="#ffd56b" stroke-width="4" stroke-linecap="round"/><rect x="27" y="17" width="186" height="48" rx="11" fill="#16161a"/><rect x="32" y="22" width="176" height="38" rx="7" fill="#bfeacb"/><path d="M39 22h162a7 7 0 0 1 7 7H32a7 7 0 0 1 7-7z" fill="#9fd3ae"/><rect class="t-lit" x="32" y="22" width="176" height="38" rx="7" fill="#effff3" opacity="0"/><text class="t-lcd" x="198" y="52" text-anchor="end">$6.67</text><g class="t-key"><rect x="28" y="78" width="54" height="32" rx="9" fill="#7a560c"/><g class="t-cap"><rect x="28" y="74" width="54" height="32" rx="9" fill="#fdfbf6"/><g transform="translate(45 80) scale(.84)"><path d="M6 8h12l-1.2 12H7.2L6 8z" fill="#a8740a"/><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="#a8740a" stroke-width="2"/></g></g></g><g class="t-key"><rect x="93" y="78" width="54" height="32" rx="9" fill="#7a560c"/><g class="t-cap"><rect x="93" y="74" width="54" height="32" rx="9" fill="#fdfbf6"/><g transform="translate(110 80) scale(.84)"><path d="M3 12V4h8l10 10-8 8L3 12z" fill="#d8332a"/><circle cx="7.5" cy="7.5" r="1.7" fill="#fdfbf6"/></g></g></g><g class="t-key"><rect x="158" y="78" width="54" height="32" rx="9" fill="#7a560c"/><g class="t-cap"><rect x="158" y="74" width="54" height="32" rx="9" fill="#fdfbf6"/><g transform="translate(175 80) scale(.84)"><path d="M12 2.5 21 7v10l-9 4.5L3 17V7z" fill="#3a342b"/><path d="m3.5 7.3 8.5 4.2 8.5-4.2M12 11.5V21" fill="none" stroke="#fdfbf6" stroke-width="1.8"/></g></g></g><g transform="translate(43 126)"><rect x="-15" y="-7" width="30" height="20" rx="6" fill="#7a560c"/><rect x="-15" y="-10" width="30" height="20" rx="6" fill="#2a2620"/><path d="M-4 0h8M0-5h0M0 5h0" stroke="#fff6e0" stroke-width="2.6" stroke-linecap="round" fill="none"/></g><g transform="translate(81.5 126)"><rect x="-15" y="-7" width="30" height="20" rx="6" fill="#7a560c"/><rect x="-15" y="-10" width="30" height="20" rx="6" fill="#2a2620"/><path d="m-3.5-3.5 7 7m0-7-7 7" stroke="#fff6e0" stroke-width="2.6" stroke-linecap="round" fill="none"/></g><g transform="translate(120 126)"><rect x="-15" y="-7" width="30" height="20" rx="6" fill="#7a560c"/><rect x="-15" y="-10" width="30" height="20" rx="6" fill="#2a2620"/><path d="M-4.5 0h9" stroke="#fff6e0" stroke-width="2.6" stroke-linecap="round" fill="none"/></g><g transform="translate(158.5 126)"><rect x="-15" y="-7" width="30" height="20" rx="6" fill="#7a560c"/><rect x="-15" y="-10" width="30" height="20" rx="6" fill="#2a2620"/><path d="M-4.5 0h9M0-4.5v9" stroke="#fff6e0" stroke-width="2.6" stroke-linecap="round" fill="none"/></g><g transform="translate(197 126)"><rect x="-15" y="-7" width="30" height="20" rx="6" fill="#14552c"/><rect x="-15" y="-10" width="30" height="20" rx="6" fill="#2fb463"/><rect class="t-eq" x="-15" y="-10" width="30" height="20" rx="6" fill="#8af0aa" opacity="0"/><path d="M-4.5-2.5h9M-4.5 2.5h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none"/></g></svg></div>
+    <div class="badges"><span class="badge">Free</span></div>
+    <h3>Free mini calculator</h3>
+    <div class="price"><b data-text="priceFree">$0+</b><span>pay what you want on Gumroad</span></div>
+    <ul class="feats"><li>A quick Etsy fee and profit check</li><li>Pay what you want, starting at $0</li><li>Rex File Review not included</li></ul>
+    <div class="tctas"><a class="btn btn-dark" data-link="freeGumroad" href="https://romancostanzo.gumroad.com/l/ezdwn" target="_blank" rel="noopener">Get it free on Gumroad</a></div>
+   </div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="ads" class="sec ads">
+ <div class="greca" aria-hidden="true"></div>
+ <div class="wrap agrid">
+  <div>
+   <header class="sh rv"><p class="kick">Rex Ads Break-Even Calculator</p><h2>Ads on, test small, or off?</h2><p class="sub">Before you pay for Etsy Ads, know the ROAS you need and the most you can pay per click.</p></header>
+   <form class="aform dcard rv" id="adsForm" autocomplete="off" novalidate lang="en-US">
+    <div class="fld"><label for="aPrice">Sale price</label><div class="inp"><span>$</span><input id="aPrice" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="2" inputmode="decimal" data-min="0" data-step="0.01" value="35.00"></div></div>
+    <div class="fld"><label for="aProfit">Profit before ads</label><div class="inp"><span>$</span><input id="aProfit" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="2" inputmode="decimal" data-min="0" data-step="0.01" value="14.00"></div></div>
+    <div class="fld"><label for="aCpc">Cost per click</label><div class="inp"><span>$</span><input id="aCpc" type="text" maxlength="10" lang="en-US" autocomplete="off" spellcheck="false" data-dec="2" inputmode="decimal" data-min="0" data-step="0.01" value="0.35"></div></div>
+    <div class="fld"><label for="aCr">Conversion rate</label><div class="inp"><input id="aCr" type="text" maxlength="5" lang="en-US" autocomplete="off" spellcheck="false" data-dec="1" inputmode="decimal" data-min="0" data-step="0.1" value="2.8"><span class="suf">%</span></div></div>
+    <button class="btn btn-ghost sm use" type="button" id="aUse">Use my calculator numbers</button>
+   </form>
+  </div>
+  <p class="sr" id="adsLive" aria-live="polite"></p>
+  <div class="dial rv" data-v="test" style="--d:.1s">
+   <div class="dtop">
+    <div class="gauge">
+     <svg viewBox="0 -8 320 196" aria-hidden="true">
+      <path class="face" d="M29 160V152A131 131 0 0 1 291 152V160Z"/>
+      <g class="lamp"><path class="lo" d="M66 152A94 94 0 0 1 254 152Z"/><path class="lt" d="M66 152A94 94 0 0 1 254 152Z"/><path class="ln" d="M66 152A94 94 0 0 1 254 152Z"/></g>
+      <g fill="none" stroke-width="20" opacity=".26"><path stroke="#e5483a" d="M47 152A113 113 0 0 1 160 39"/><path stroke="#e8b01c" d="M160 39A113 113 0 0 1 203.2 47.6"/><path stroke="#2fb463" d="M203.2 47.6A113 113 0 0 1 273 152"/></g>
+      <g class="lit" fill="none" stroke-width="20"><path pathLength="90" stroke="#e5483a" stroke-dasharray="90 360" stroke-dashoffset="0" d="M47 152A113 113 0 0 1 160 39"/><path pathLength="22.5" stroke="#f5bd22" stroke-dasharray="22.5 360" stroke-dashoffset="11.7" d="M160 39A113 113 0 0 1 203.2 47.6"/><path pathLength="67.5" stroke="#2fb463" stroke-dasharray="67.5 360" stroke-dashoffset="69" d="M203.2 47.6A113 113 0 0 1 273 152"/></g>
+      <path stroke="#0d0b07" stroke-width="3" d="M160 52V26M198.2 59.5L208.2 35.5"/>
+      <path class="mi" d="M61 152L68 152M62.9 132.7L69.8 134.1M68.5 114.1L75 116.8M77.7 97L83.5 100.9M90 82L94.9 86.9M105 69.7L108.9 75.5M122.1 60.5L124.8 67M140.7 54.9L142.1 61.8M179.3 54.9L177.9 61.8M215 69.7L211.1 75.5M230 82L225.1 86.9M242.3 97L236.5 100.9M251.5 114.1L245 116.8M257.1 132.7L250.2 134.1M259 152L252 152"/><path class="ma" d="M160 53L160 66M197.9 60.5L192.9 72.5"/>
+      <g fill="none"><path stroke="#a8740a" stroke-width="14" d="M29 160V152A131 131 0 0 1 291 152V160"/><path stroke="#6b4a0c" stroke-width="3" d="M35.5 160V152A124.5 124.5 0 0 1 284.5 152V160"/><path stroke="#ffd56b" stroke-width="3.5" d="M23.7 160V152A136.3 136.3 0 0 1 296.3 152V160"/></g>
+      <g fill="#ffd56b"><circle cx="33.5" cy="118.1" r="2.6"/><circle cx="67.4" cy="59.4" r="2.6"/><circle cx="126.1" cy="25.5" r="2.6"/><circle cx="193.9" cy="25.5" r="2.6"/><circle cx="252.6" cy="59.4" r="2.6"/><circle cx="286.5" cy="118.1" r="2.6"/></g>
+      <path d="M150 11H170L160 30Z" fill="#fff6e0" stroke="#3d2c08" stroke-width="2" stroke-linejoin="round"/>
+      <g class="needle" id="needle" transform="rotate(10.8 160 152)"><path d="M155.5 172L154 74 160 50 166 74 164.5 172Z" fill="#fff6e0"/><path d="M160 50 166 74 164.5 172H160Z" fill="#d9c288"/><path d="M151 78H169V84H151Z" fill="#e8b01c"/></g>
+      <path d="M12 166H308V188H12Z" fill="#d4af37"/><path d="M12 183H308V188H12Z" fill="#8f6a14"/><path d="M6 158H314V166H6Z" fill="#ffd56b"/><path d="M12 166H308V169H12Z" fill="#8f6a14"/>
+      <circle cx="160" cy="152" r="17" fill="#7d5a10"/><circle cx="160" cy="151" r="15" fill="#ffd56b"/><circle cx="160" cy="151" r="9.5" fill="#a8740a"/><circle cx="160" cy="151" r="7" fill="#fad65a"/>
+      <g font-family="Inter,system-ui,sans-serif" font-size="16" font-weight="800"><text x="21" y="181" fill="#241a05">OFF</text><text x="160" y="4" text-anchor="middle" fill="#f1ead8">break-even</text><text x="299" y="181" text-anchor="end" fill="#241a05">ON</text></g>
+     </svg>
+    </div>
+    <span class="stamp v-thin" id="aStamp">TEST SMALL</span>
+    <div class="rex arex" id="adsRex" data-pose="ref" data-verdict="test" role="img" aria-label="Rex signalling the ads verdict"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div>
+   </div>
+   <div class="sluice" id="adsFlow" aria-hidden="true">
+    <i class="sl-arch"></i><i class="sl-in"></i><i class="sl-run"></i><i class="sl-gate"></i><i class="sl-canal"></i>
+    <svg class="sl-tower" viewBox="0 0 112 88" width="112" height="88"><path d="M10 32H26V88H10Z M86 32H102V88H86Z" fill="#d4af37"/><path d="M22 32H26V88H22Z M98 32H102V88H98Z" fill="#8f6a14"/><path d="M10 60H26M10 74H26M86 60H102M86 74H102" stroke="#8f6a14" stroke-width="1.5"/><path d="M6 31H30V37H6Z M82 31H106V37H82Z M6 82H30V88H6Z M82 82H106V88H82Z" fill="#ffd56b"/><path d="M8 14H104V31H8Z" fill="#d4af37"/><path d="M8 14H104V17H8Z M30 31H82V34H30Z" fill="#8f6a14"/><path d="M34 17V31M78 17V31" stroke="#8f6a14" stroke-width="1.5"/><path d="M47 14H65L62 35H50Z" fill="#ffd56b" stroke="#8f6a14" stroke-width="1.5"/><path d="M2 5H110V14H2Z" fill="#ffd56b"/><path d="M5 0H107L110 5H2Z" fill="#fff0c0"/></svg>
+    </div>
+   <p class="asay" id="aSay">Rex: barely above break-even. Test with a small daily budget.</p>
+   <div class="stats">
+    <div class="stat"><small>Your ROAS</small><b id="aRoas">2.80</b></div>
+    <div class="stat"><small>Break-even ROAS</small><b id="aBe">2.50</b></div>
+    <div class="stat"><small>Max cost per click</small><b id="aMax">$0.39</b></div>
+    <div class="stat"><small>Ad cost per sale</small><b id="aCps">$12.50</b></div>
+   </div>
+   <a class="btn btn-gold" data-link="adsEtsy" data-text="ctaAdsLong" href="https://www.etsy.com/listing/4642688726/etsy-ads-break-even-calculator-roas-max" target="_blank" rel="noopener">Get the Ads Calculator · $9.99</a>
+  </div>
+ </div>
+</section>
+
+<section id="comment-rex" class="sec social">
+ <div class="greca" aria-hidden="true"></div>
+ <div class="social-pin">
+  <div class="wrap sgrid">
+   <div class="rv">
+    <p class="kick">@romanempiretools on Instagram and TikTok</p>
+    <h2>Comment <span class="rexword" role="img" aria-label="REX"><span style="--i:0"><b>R</b></span><span style="--i:1"><b>E</b></span><span style="--i:2"><b>X</b></span></span></h2>
+    <p class="sub">Comment <b>REX</b> under any of our posts and we'll send you the free mini calculator. We reply by hand, so give us a little time.</p>
+    <p class="rcheck"><b>Free Rex Check, if you haven't bought:</b> send us 3 numbers (your sales, what reached your bank, your costs) and Rex names your single biggest leak. No file, no password.</p>
+    <div class="sbtns">
+     <a class="btn btn-ghost" data-link="instagram" href="https://www.instagram.com/romanempiretools/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>Instagram</a>
+     <a class="btn btn-ghost" data-link="tiktok" href="https://www.tiktok.com/@romanempiretools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h3a4.5 4.5 0 0 0 4 4v3a7.4 7.4 0 0 1-4-1.2V15a6 6 0 1 1-6-6v3.2A2.8 2.8 0 1 0 14 15V3z" fill="currentColor"/></svg>TikTok</a>
+     <a class="btn btn-dark" data-link="freeGumroad" href="https://romancostanzo.gumroad.com/l/ezdwn" target="_blank" rel="noopener">Free mini calculator · $0+</a>
+    </div>
+    <div class="srow"><button class="rex mir srex" type="button" data-pose="wave" aria-label="Rex waving. Show an example comment"><span class="rx-shadow"></span><span class="rx-move"><span class="rx-look"><span class="rx-idle"><span class="rx-flip"><span class="rx-wl"><span class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></span></span><span class="rx-wr"><span class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></span></span><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></span></span></span></span></button>
+     <div class="says" id="rexSays"><span class="sr">Example comment: </span><b>REX</b><i class="caret" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11.5 12 5.5l6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+   </div>
+   <div class="flow" id="flow" role="group" aria-roledescription="carousel" aria-label="Rex shorts">
+    <p class="sr" id="flowLive" aria-live="polite"></p>
+    <div class="fstage">
+     <div class="vcard front" data-i="0" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="vf">
+      <div class="scn s1" role="img" aria-label="Illustrative example, not a customer result: $820 in sales, then a crack, and $690 reaches the bank. $130 leaks out and Rex jumps back."><span class="ill" data-text="exampleLabel">Illustrative example, not a customer result</span><div class="cam">
+       <i class="far"></i><i class="blob"></i>
+       <div class="num n1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1.2 12H7.2L6 8z" fill="currentColor"/><path d="M9 9V7a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>$820</b></div>
+       <div class="chan"><span class="cl"><i></i></span><span class="cr"><i class="few"></i><i></i></span></div><i class="arch"></i><i class="canal"></i><svg class="crk" viewBox="0 0 120 150"><path class="hole" d="M47 0H75L70 13 78 27 66 40 57 36 49 41 44 25 51 12Z" fill="#060504"/><path class="hole" d="M47 0 51 12 44 25 49 41" fill="none" stroke="#fff6e0" stroke-width="2.5" stroke-linejoin="round"/><g fill="none" stroke="#1c1304" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path pathLength="1" d="M60 36 54 54 66 68 57 84 67 100 60 118 64 138"/><path pathLength="1" d="M66 68 82 76 88 92 102 98"/><path pathLength="1" d="M57 84 40 90 33 106 18 112"/><path pathLength="1" d="M73 20 90 18 101 28 113 26"/><path pathLength="1" d="M46 24 30 20 21 30 8 28"/></g></svg>
+       <div class="num n2"><span class="ic bank"><svg viewBox="0 0 24 24"><path d="M12 3 3 8h18L12 3zM5 10h2.2v7H5zm4 0h2.2v7H9zm3.8 0H15v7h-2.2zm4 0H19v7h-2.2zM3 19h18v2H3z" fill="currentColor"/></svg></span><b>$690</b></div>
+       <svg class="thread" viewBox="0 0 100 100"><path pathLength="1" d="M76 55V67"/></svg>
+       <div class="tag"><span class="ic leak"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="currentColor"/></svg></span><b>−$130</b></div>
+       <div class="pile"><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i></div>
+       <div class="rxw"><div class="rex" data-pose="oh"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div><svg class="oh" viewBox="0 0 40 20"><path d="M20 12V2M8 15 2 7M32 15l6-8"/></svg></div>
+      </div></div>
+     </div><span class="cap">Your Etsy profit is lying</span></div>
+     <div class="vcard" data-i="1" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="vf">
+      <div class="scn s2" role="img" aria-label="Illustrative example, not a customer result: Rex follows the gold trail with his lens and finds three leaks. −$78 Etsy fees, −$32 Discounts, −$20 Ads &amp; hidden."><span class="ill" data-text="exampleLabel">Illustrative example, not a customer result</span><div class="cam">
+       <i class="far"></i><i class="blob"></i><div class="chan"><span class="cl"><i></i></span></div><i class="arch"></i><i class="canal"></i>
+       <svg class="trail" viewBox="0 0 100 100"><mask id="trailMask" maskUnits="userSpaceOnUse" x="-10" y="0" width="120" height="100"><path pathLength="1" d="M-4 26C8 5 32 3 52 14C74 24 98 24 92 36C86 47 62 41 48 36C28 31 1 38 4 50C8 64 34 64 52 59"/></mask><path mask="url(#trailMask)" d="M-4 26C8 5 32 3 52 14C74 24 98 24 92 36C86 47 62 41 48 36C28 31 1 38 4 50C8 64 34 64 52 59"/></svg>
+       <div class="spill p1"><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i></div><div class="spill p2"><i class="coin"></i><i class="coin"></i><i class="coin"></i><i class="coin"></i></div><div class="spill p3"><i class="coin"></i><i class="coin"></i><i class="coin"></i></div>
+       <div class="stop k1"><span class="ic leak"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="currentColor"/></svg></span><b>−$78</b><span>Etsy fees</span></div><div class="stop k2"><span class="ic leak"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="currentColor"/></svg></span><b>−$32</b><span>Discounts</span></div><div class="stop k3"><span class="ic leak"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="currentColor"/></svg></span><b>−$20</b><span>Ads &amp; hidden</span></div>
+       <div class="rxw"><div class="rex" data-pose="lens"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"><svg class="lens" viewBox="0 0 100 100"><path d="M8 92 37 63" stroke="#7a4f12" stroke-width="13" stroke-linecap="round"/><path d="M8 92 37 63" stroke="#e8b01c" stroke-width="6.5" stroke-linecap="round"/><circle cx="62" cy="38" r="27" fill="rgba(255,255,255,.3)" stroke="#e8b01c" stroke-width="8"/><circle cx="62" cy="38" r="31" fill="none" stroke="#8a5a0e" stroke-width="1.6"/><path d="M47 27a18 18 0 0 1 16-7" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9"/></svg></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div></div>
+      </div></div>
+     </div><span class="cap">Rex follows the money</span></div>
+     <div class="vcard" data-i="2" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="vf">
+      <div class="scn s3" role="img" aria-label="Rex waves next to a large gold coin struck with $19. Etsy launch price $19 until Jan 31, 2027. Full price $29 (Gumroad now, Etsy after). Same file. USD."><div class="cam">
+       <i class="far"></i><i class="blob"></i><svg class="rays" viewBox="-50 -50 100 100"><path d="M26.9 -2.1L111.5 -10.7L111.5 10.7L26.9 2.1ZM24.3 11.7L101.9 46.4L91.2 65.0L22.3 15.3ZM15.3 22.3L65.0 91.2L46.4 101.9L11.7 24.3ZM2.1 26.9L10.7 111.5L-10.7 111.5L-2.1 26.9ZM-11.7 24.3L-46.4 101.9L-65.0 91.2L-15.3 22.3ZM-22.3 15.3L-91.2 65.0L-101.9 46.4L-24.3 11.7ZM-26.9 2.1L-111.5 10.7L-111.5 -10.7L-26.9 -2.1ZM-24.3 -11.7L-101.9 -46.4L-91.2 -65.0L-22.3 -15.3ZM-15.3 -22.3L-65.0 -91.2L-46.4 -101.9L-11.7 -24.3ZM-2.1 -26.9L-10.7 -111.5L10.7 -111.5L2.1 -26.9ZM11.7 -24.3L46.4 -101.9L65.0 -91.2L15.3 -22.3ZM22.3 -15.3L91.2 -65.0L101.9 -46.4L24.3 -11.7Z"/></svg><i class="halo"></i>
+       <div class="toss"><div class="big"><i class="eg"></i><i class="eg"></i><i class="eg"></i><i class="eg"></i><i class="bk"></i><div class="fc"><b data-text="priceOs">$19</b><i class="gl"></i></div></div></div>
+       <div class="die"></div>
+       <div class="sparks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+       <div class="rxw"><div class="rex" data-pose="wave"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div></div>
+      </div><p class="pline" data-text="priceLine">Etsy launch price $19 until Jan 31, 2027. Full price $29 (Gumroad now, Etsy after). Same file. USD.</p></div>
+     </div><span class="cap" data-text="sceneLaunch">Etsy launch price $19 until Jan 31, 2027</span></div>
+    </div>
+    <div class="fnav"><button class="ib prev" type="button" aria-label="Previous scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="fdots"><button type="button" aria-label="Scene 1: Your Etsy profit is lying" aria-current="true"></button><button type="button" aria-label="Scene 2: Rex follows the money"></button><button type="button" aria-label="Scene 3: Etsy launch price $19 until Jan 31, 2027"></button></div><button class="ib next" type="button" aria-label="Next scene"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" class="sec">
+ <div class="greca" aria-hidden="true"></div>
+ <div class="wrap fgrid">
+  <aside class="guar rv">
+   <div class="gtop">
+    <div class="gseal" aria-hidden="true"><svg class="gtail" viewBox="0 0 200 200"><path d="M62 132 40 214l24-9 14 21 24-76z" fill="#a8740a"/><path d="M138 132l22 82-24-9-14 21-24-76z" fill="#8f6a14"/></svg><svg class="gring" viewBox="0 0 200 200"><defs><path id="gp" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0"/></defs><circle cx="100" cy="100" r="90" fill="#d4af37" stroke="#d4af37" stroke-width="17" stroke-linecap="round" stroke-dasharray="0 15.708"/><circle cx="100" cy="100" r="89" fill="#8f6a14"/><circle cx="100" cy="100" r="86" fill="#0d0a04" stroke="#ffd56b" stroke-width="2.5"/><text fill="#fad65a" font-family="Nunito,system-ui,sans-serif" font-weight="900" font-size="14.2" letter-spacing="2"><textPath href="#gp">14-DAY GUARANTEE · FILE FIXED OR REFUNDED ·</textPath></text></svg><svg class="gdisc" viewBox="0 0 200 200"><circle cx="100" cy="100" r="57" fill="#8f6a14"/><circle cx="100" cy="98.5" r="55.5" fill="#d4af37"/><circle cx="100" cy="98.5" r="48" fill="#a8740a"/><circle cx="100" cy="99.5" r="46.5" fill="#ffd56b"/><path d="M50.5 83A52 52 0 0 1 84 49" fill="none" stroke="#fff6e0" stroke-width="4" stroke-linecap="round"/></svg><div class="c"><div><span>14</span>DAYS</div></div></div>
+    <div class="rex grex" data-pose="calm" role="img" aria-label="Rex standing by the guarantee"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div>
+   </div>
+   <h3 aria-level="2">If the file is wrong, we make it right.</h3>
+   <p>Instant downloads can't be returned. If the file won't open, or a formula doesn't match the description, message Roman Empire within 14 days and we'll correct the file or refund the order. This isn't a promise of profit or a change-of-mind return.</p>
+  </aside>
+  <div>
+   <header class="sh rv"><p class="kick">FAQ</p><h2>Questions sellers ask Rex</h2></header>
+   <div class="faq-list rv">
+    <details><summary>What exactly do I get?<i aria-hidden="true"></i></summary><p class="ans">The Etsy Seller Profit &amp; Pricing OS, Rex Edition: a spreadsheet for Google Sheets and Excel that shows your real profit per order with Etsy fees built in, plus the Money Leak Finder, pricing for your target profit and one Rex File Review. The Money Leak Finder checks up to 30 products and assumes 1 unit per sale. It doesn't calculate Offsite Ads or currency conversion, so add those as costs. Type in the yellow cells and leave the green formula cells alone.</p></details>
+    <details><summary>Do I need Excel?<i aria-hidden="true"></i></summary><p class="ans">No. It works in Google Sheets, which is free, and in Excel.</p></details>
+    <details><summary><span data-text="faqPriceQuestion">Why $19 on Etsy and $29 on Gumroad?</span><i aria-hidden="true"></i></summary><p class="ans"><span data-text="priceLine">Etsy launch price $19 until Jan 31, 2027. Full price $29 (Gumroad now, Etsy after). Same file. USD.</span> <span data-text="euroLine">If you see euros, that is conversion plus VAT where required. It is not a second price.</span></p></details>
+    <details><summary>What is a Rex Check?<i aria-hidden="true"></i></summary><p class="ans">It's free, for sellers who haven't bought. Send 3 numbers: your sales, what reached your bank, and your costs. Rex names your single biggest leak. No file, no password.</p></details>
+    <details><summary>What is a Rex File Review?<i aria-hidden="true"></i></summary><p class="ans">It's included once with the Etsy Seller Profit &amp; Pricing OS, Rex Edition. Send your completed Money Leak Finder and you get your 3 biggest leaks and the first fixes, with a target of 3 to 5 business days. It isn't included with the free calculator or the Rex Ads Break-Even Calculator.</p></details>
+    <details><summary>Do I get fee updates?<i aria-hidden="true"></i></summary><p class="ans">Yes, for as long as Roman Empire sells and supports the workbook.</p></details>
+    <details><summary>Will this increase my profit?<i aria-hidden="true"></i></summary><p class="ans">No tool can promise that. Rex shows your real numbers so you can set prices, discounts and ads with facts instead of guesses.</p></details>
+    <details><summary>Are the calculator results exact?<i aria-hidden="true"></i></summary><p class="ans">They're estimates based on Etsy's published US fees: $0.20 listing, 6.5% transaction, 3% + $0.25 payment processing, and 15% Offsite Ads (capped at $100) when a sale comes from an ad. Sales tax, currency conversion and other countries' fees aren't included, and you can edit every rate.</p></details>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="foot">
+ <div class="fscene">
+  <div class="dust" aria-hidden="true"></div>
+  <div class="wrap fcta"><h2 class="rv">Stop guessing. <em>Price it right.</em></h2><div class="ctas"><a class="btn btn-gold" data-magnet data-link="osEtsy" data-text="ctaOs" href="https://www.etsy.com/listing/4641078231/etsy-profit-tracker-spreadsheet-fee" target="_blank" rel="noopener">Get the Rex Edition · $19</a><a class="btn btn-ghost" href="#calculator">Free fee calculator</a></div></div>
+  <div class="aq" aria-hidden="true"><i class="aq-far"></i><i class="aq-arch"></i><i class="aq-lip"></i><i class="aq-canal"></i><i class="aq-fade"></i></div>
+  <div class="rex mir frex" data-pose="fly" data-lens role="img" aria-label="Rex flying"><div class="rx-shadow"></div><div class="rx-move"><div class="rx-look"><div class="rx-idle"><div class="rx-flip"><div class="rx-wl"><div class="rx-wli"><img src="assets/rex_wingL.e890a264.webp" alt="" width="220" height="233" loading="lazy" draggable="false"></div></div><div class="rx-wr"><div class="rx-wri"><img src="assets/rex_wingR.e890a264.webp" alt="" width="274" height="224" loading="lazy" draggable="false"></div></div><img class="rx-b" src="assets/rex_body.e890a264.webp" alt="" width="546" height="795" loading="lazy" draggable="false"></div></div></div></div></div>
+ </div>
+ <div class="wrap fwrap">
+  <div class="flinks">
+   <div><h3>Tools</h3><ul>
+    <li><a data-link="osEtsy" href="https://www.etsy.com/listing/4641078231/etsy-profit-tracker-spreadsheet-fee" target="_blank" rel="noopener">Etsy Seller Profit &amp; Pricing OS, Rex Edition <span data-text="footOsEtsy">Etsy $19</span></a></li>
+    <li><a data-link="osGumroad" href="https://romancostanzo.gumroad.com/l/sgxngr" target="_blank" rel="noopener">Etsy Seller Profit &amp; Pricing OS, Rex Edition <span data-text="footOsGumroad">Gumroad $29</span></a></li>
+    <li><a data-link="adsEtsy" href="https://www.etsy.com/listing/4642688726/etsy-ads-break-even-calculator-roas-max" target="_blank" rel="noopener">Rex Ads Break-Even Calculator <span data-text="footAds">Etsy $9.99</span></a></li>
+    <li><a data-link="freeGumroad" href="https://romancostanzo.gumroad.com/l/ezdwn" target="_blank" rel="noopener">Free mini calculator <span data-text="footFree">Gumroad $0+</span></a></li>
+   </ul></div>
+   <div><h3>Follow Rex</h3><ul>
+    <li><a data-link="instagram" href="https://www.instagram.com/romanempiretools/" target="_blank" rel="noopener">Instagram <span>@romanempiretools</span></a></li>
+    <li><a data-link="tiktok" href="https://www.tiktok.com/@romanempiretools" target="_blank" rel="noopener">TikTok <span>@romanempiretools</span></a></li>
+    <li><a href="#comment-rex">Comment REX for the free calculator</a></li>
+   </ul></div>
+  </div>
+  <p class="fine">© 2026 Roman Empire. Calculators show estimates; your results depend on your shop, and no tool guarantees earnings. Etsy is a trademark of Etsy, Inc. Roman Empire is an independent seller and isn't affiliated with Etsy.</p>
+ </div>
+</footer>
+
+<script defer src="vendor/gsap.e890a264.min.js"></script>
+<script defer src="vendor/ScrollTrigger.e890a264.min.js"></script>
+<script defer src="vendor/lenis.e890a264.min.js"></script>
+<script type="module" src="js/main.e890a264.js"></script>
+
+</body></html>

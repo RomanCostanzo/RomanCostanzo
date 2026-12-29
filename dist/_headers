@@ -1,0 +1,82 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/apple-touch-icon.e890a264.png
+  Cache-Control: public, max-age=31536000, immutable
+/assets/aq-arch.e890a264.svg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/aq-canal.e890a264.svg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/aq-far.e890a264.svg
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/inter-latin.e890a264.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/nunito-latin.e890a264.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/assets/grain.e890a264.png
+  Cache-Control: public, max-age=31536000, immutable
+/assets/icon-192.e890a264.png
+  Cache-Control: public, max-age=31536000, immutable
+/assets/logo-re.e890a264.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/rex_body.e890a264.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/rex_wingL.e890a264.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/rex_wingR.e890a264.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/social-cover.jpg
+  Cache-Control: public, max-age=86400
+/css/base.e890a264.css
+  Cache-Control: public, max-age=31536000, immutable
+/css/motion.e890a264.css
+  Cache-Control: public, max-age=31536000, immutable
+/css/sections.e890a264.css
+  Cache-Control: public, max-age=31536000, immutable
+/js/ads.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/aqueduct.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/audio.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/calculator.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/coins.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/config.js
+  Cache-Control: public, max-age=0, must-revalidate
+/js/fields.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/finale.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/hero.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/leaks.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/main.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/math.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/quality.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/rex.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/scroll.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/stage.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/tools.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/js/utils.e890a264.js
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/ScrollTrigger.e890a264.min.js
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/gsap.e890a264.min.js
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/lenis.e890a264.min.js
+  Cache-Control: public, max-age=31536000, immutable
