@@ -86,7 +86,7 @@ export class CoinField {
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(host);
     this.io = new IntersectionObserver(es => { const e = es[es.length - 1]; this.visible = e.isIntersecting; this.area = e.intersectionRatio; if (!e.isIntersecting) this.settle(); }, { threshold: [0, .1, .25, .5, .75, 1] });
     this.io.observe(this.canvas);
-    this.offQ = Q.on(() => { this.resize(); });
+    this.offQ = Q.on(() => { this.resize(); }); // also restores spin and the DOM coins after a still picture
     fields.add(this);
     if (!offTick) offTick = ticker.add(tick);
     this.resize();

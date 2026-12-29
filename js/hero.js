@@ -58,6 +58,9 @@ function startIntro() {
   let gone = false;
   if (run) N.pin.classList.add('wait');
   const go = covered => { if (gone) return; gone = true; off(); if (covered) N.pin.classList.add('go'); setTimeout(() => scene(covered), covered ? 250 : 0); };
+  // the veil is gone: forget the intro state
+  const done = () => root.classList.remove('intro', 'intro-short', 'intro-skip');
+  if (veil.getAnimations) setTimeout(done, run ? Math.max(700, 2100 - Math.min(t, 2100)) : 600);
   const skip = () => { root.classList.add('intro-skip'); go(true); };
   const off = () => ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(k => removeEventListener(k, skip));
   if (t < 1300) {
@@ -179,7 +182,7 @@ function bindScroll() {
       if (!a) spot();
       const p = s.progress, q = outCubic(p) * .35 + p * .65, x = a.x + (b.x - a.x) * p * p * (3 - 2 * p) + Math.sin(p * Math.PI * 3) * 26 * (1 - p), y = a.y + (b.y - a.y) * q;
       guide.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(p * 540).toFixed(0)}deg) scaleX(${Math.max(.2, Math.abs(Math.cos(p * 14))).toFixed(2)})`;
-      guide.style.opacity = p <= .001 || p >= .995 ? 0 : Math.min(1, p * 14, (1 - p) * 14);
+      guide.style.opacity = p <= .001 || p >= .995 ? 0 : Math.min(1, p * 14, (1 - p) * 60);
       const landed = p > .985;
       if (landed !== this_landed) { this_landed = landed; target.dispatchEvent(new CustomEvent('guide', { detail: landed })); }
     },

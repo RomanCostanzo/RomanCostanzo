@@ -6,13 +6,16 @@ const G = window.gsap, ST = window.ScrollTrigger, L = window.Lenis;
 export const hasG = !!(G && ST);
 if (hasG) { G.registerPlugin(ST); ST.config({ ignoreMobileResize: true }); }
 
-let lenis = null, bar, head, offRaf, refreshT = 0, revIO;
+let lenis = null, bar, head, offRaf, refreshT = 0, revIO, ambIO;
 
 export const scroll = {
   init() {
     head = $('.top'); bar = $('.flowbar b');
     revIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target); } }), { threshold: .1, rootMargin: '0px 0px -6% 0px' });
     $$('.rv,.sec').forEach(e => revIO.observe(e));
+    // ambient motion rests while its place is off screen
+    ambIO = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('away', !e.isIntersecting)));
+    $$('.hero,.foot,.btn-gold').forEach(e => ambIO.observe(e));
     addEventListener('scroll', onScroll, { passive: true });
     addEventListener('resize', onScroll, { passive: true });
     onScroll();
@@ -37,7 +40,7 @@ export const scroll = {
   refresh() { if (!hasG) return; clearTimeout(refreshT); refreshT = setTimeout(() => ST.refresh(), 120); },
   pause() { stopLenis(); $$('.rv,.sec').forEach(e => e.classList.add('in')); },
   resume() { startLenis(); },
-  destroy() { stopLenis(); removeEventListener('scroll', onScroll); revIO?.disconnect(); },
+  destroy() { stopLenis(); removeEventListener('scroll', onScroll); revIO?.disconnect(); ambIO?.disconnect(); },
 };
 
 function startLenis() {

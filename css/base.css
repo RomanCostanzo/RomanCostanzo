@@ -31,9 +31,11 @@ b{font-weight:800}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:800 16px/1.1 Nunito,system-ui,sans-serif;text-decoration:none;text-align:center;position:relative;transition:transform .25s var(--spring),box-shadow .25s,background-color .25s,border-color .25s;cursor:pointer;border:0}
 .btn svg{width:20px;height:20px;flex:none}
-.btn-gold{background:linear-gradient(110deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.34) 50%,rgba(255,255,255,0) 58%) 110% 0/250% 100% no-repeat,linear-gradient(180deg,#fbd963,#e3a613);color:#141414;box-shadow:0 14px 34px -14px rgba(232,176,28,.85),inset 0 1px 0 rgba(255,255,255,.55);animation:shine 3.6s 2.4s ease-in-out infinite}
-
-@keyframes shine{0%,62%{background-position:110% 0,0 0}100%{background-position:-10% 0,0 0}}
+.btn-gold{background:linear-gradient(180deg,#fbd963,#e3a613);color:#141414;box-shadow:0 14px 34px -14px rgba(232,176,28,.85),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-gold{overflow:hidden;isolation:isolate}
+.btn-gold::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:0;width:44%;pointer-events:none;background:linear-gradient(110deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 74%);transform:translateX(-110%);animation:shine 3.6s 2.4s ease-in-out infinite}
+.btn-gold.away::after{animation-play-state:paused}
+@keyframes shine{0%,62%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
 .btn-ghost{color:var(--ink);background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1.5px rgba(250,214,90,.45)}
 .btn-ghost:hover{background:rgba(250,214,90,.1);box-shadow:inset 0 0 0 1.5px var(--gold2)}
 .btn-dark{background:#141416;color:var(--gold2);box-shadow:inset 0 0 0 1.5px rgba(232,176,28,.5)}
@@ -174,3 +176,6 @@ html:not(.js) .hsw,html:not(.js) .flowbar{display:none}html:not(.js) .top .btn{m
 .aq-wave b{position:absolute;inset:0 auto 0 0;width:34%;background:linear-gradient(90deg,rgba(255,246,224,0),rgba(255,246,224,.75) 60%,rgba(255,246,224,0));transform:translateX(-110%)}
 .aq.wave .aq-wave b{animation:wavego 1.1s .25s ease-in-out both}
 @keyframes wavego{to{transform:translateX(320%)}}
+
+/* ---------- GRAIN: static, 3% at most, only on fast computers ---------- */
+[data-q=high] body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.028;background:url(../assets/grain.png) 0 0/144px}

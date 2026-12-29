@@ -36,7 +36,7 @@ export class Aqueduct {
     this.cx = Math.round(typeof c === 'function' ? c() : w * c);
     this.host.style.setProperty('--cx', this.cx + 'px');
     const rim = this.head + this.canal.offsetTop, st = this.field.stream;
-    if (st) { st.rim = rim; st.exit = this.cx; st.x1 = null; this.field.layStream(); if (Q.still) this.field.drawStill(); }
+    if (st) { st.rim = rim; st.exit = this.host.classList.contains('healed') ? null : this.cx; st.x1 = null; this.field.layStream(); if (Q.still) this.field.drawStill(); }
     else this.field.setStream({ rim, exit: this.cx, speed: 46 });
   }
   /** Page coordinates of the crack mouth. */
@@ -60,7 +60,7 @@ export class Aqueduct {
     this.host.classList.add('healed');
     this.field.quietLoss = true;
     this.stopLeak();
-    if (this.field.stream) this.field.lanes.forEach(c => { c.lost = false; });
+    if (this.field.stream) { this.field.stream.exit = null; this.field.lanes.forEach(c => { c.lost = false; }); }
   }
   leakEvery(sec) { this.stopLeak(); let t = sec; this.offLeak = ticker.add(dt => { if (Q.still || !this.field.visible) return; t -= dt; if (t <= 0) { t = sec; this.field.quietLoss = true; this.field.loseOne(); } }); }
   stopLeak() { this.offLeak?.(); this.offLeak = null; }

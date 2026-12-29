@@ -23,12 +23,12 @@
 .intro-skip #intro{animation:veil .2s ease both!important}
 .intro-skip .brand,.intro-skip .top::before,.intro-skip .nav,.intro-skip .hsw,.intro-skip .top .btn,.intro-skip .flowbar{animation:appear .2s both!important}
 /* ---------- HERO ENTRANCE ---------- */
-.go .w>span{animation:lineUp .7s var(--ease-out) both;animation-delay:calc(var(--i)*.06s)}
+.hero-pin.go .w>span{animation:lineUp .7s var(--ease-out) both;animation-delay:calc(var(--i)*.06s)}
 @keyframes lineUp{from{transform:translateY(112%) rotate(3deg)}}
-.go .kick,.go .lede,.go .ctas,.go .hero-copy .offer,.go .trust{animation:rise .7s var(--ease-out) both}
-.go .lede{animation-delay:.35s}.go .ctas{animation-delay:.42s}.go .hero-copy .offer{animation-delay:.5s}.go .trust{animation-delay:.58s}
+.hero-pin.go .kick,.hero-pin.go .lede,.hero-pin.go .ctas,.hero-pin.go .hero-copy .offer,.hero-pin.go .trust{animation:rise .7s var(--ease-out) both}
+.hero-pin.go .lede{animation-delay:.35s}.hero-pin.go .ctas{animation-delay:.42s}.hero-pin.go .hero-copy .offer{animation-delay:.5s}.hero-pin.go .trust{animation-delay:.58s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
-.wait .dash-scene,.wait .hero-rex{opacity:0}
+.hero-pin.wait .dash-scene,.hero-pin.wait .hero-rex{opacity:0}
 .js .prow.leak{opacity:0;transform:translateY(8px)}
 .js .prow.leak.show{opacity:1;transform:none;transition:opacity .4s,transform .5s var(--ease-out)}
 .js .chip-in{opacity:0;transform:scale(.6) translateY(10px)}

@@ -50,4 +50,4 @@ function load([sel, url]) {
 const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { near.unobserve(e.target); const p = parts.find(p => $(p[0]) === e.target); if (p) load(p); } }), { rootMargin: '90% 0px' });
 parts.forEach(p => { const n = $(p[0]); if (n) near.observe(n); });
 const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
-setTimeout(() => { (async () => { for (const p of parts) { await new Promise(r => idle(r, { timeout: 600 })); await load(p); } })(); }, 1500);
+setTimeout(() => { (async () => { for (const p of parts) { await new Promise(r => idle(r, { timeout: 600 })); await load(p); } document.documentElement.dataset.ready = '1'; })(); }, 1500);
