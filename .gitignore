@@ -1,0 +1,4 @@
+node_modules/
+qa/.cache/
+qa/test-results/
+.DS_Store
