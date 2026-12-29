@@ -8,7 +8,7 @@ for(let i=0;i<a.length;i++){const k=a[i].replace(/^--/,'');if(a[i+1]&&!a[i+1].st
  const p=await c.newPage();p.on('pageerror',e=>console.log('PAGEERROR',e.message,(e.stack||'').split('\n')[1]||''));p.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text())});
  if(o.sel)await p.addInitScript(()=>{try{sessionStorage.setItem('re-intro','1')}catch(e){}});
  await p.goto(s.url+(o.path||'')+'?q='+(o.still?'still':o.q),{waitUntil:'commit'});
- if(o.sel){await p.waitForLoadState('load');await p.waitForTimeout(700);
+ if(o.sel){await p.waitForLoadState('load');if(!o.nojs)await p.waitForFunction(()=>document.documentElement.dataset.ready==='1',null,{timeout:15000}).catch(()=>console.log('modules not ready'));await p.waitForTimeout(400);
   await p.evaluate(([q,off])=>{const e=document.querySelector(q);window.scrollTo({top:e.getBoundingClientRect().top+scrollY+off,behavior:'instant'})},[o.sel,+o.off]);await p.waitForTimeout(+o.wait)}
  if(o.js){await p.evaluate(o.js)}
  const t0=Date.now(),fs=[];let n=0;
