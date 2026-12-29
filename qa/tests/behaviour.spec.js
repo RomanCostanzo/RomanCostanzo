@@ -1,4 +1,5 @@
 const { test, expect, open, ready, jump, LABEL } = require('./helpers');
+const fs = require('fs');
 
 test('no sound before the visitor turns it on; it stops when the tab is hidden', async ({ page }) => {
   await page.addInitScript(() => {
@@ -45,7 +46,8 @@ const frozen = async page => {
   for (const s of ['#top', '#calculator', '#leaks', '#tools', '#ads', '#comment-rex', '#faq', 'footer.foot']) {
     await jump(page, s); await page.waitForTimeout(350);
     const a = await page.screenshot(); await page.waitForTimeout(450); const b = await page.screenshot();
-    expect(await changed(page, a, b), s + ' moves: pixels changed').toBeLessThan(60); // edges may settle once after a jump
+    const n = await changed(page, a, b); if (n >= 60) { fs.writeFileSync(test.info().outputPath('a.png'), a); fs.writeFileSync(test.info().outputPath('b.png'), b); }
+    expect(n, s + ' moves: pixels changed').toBeLessThan(60); // edges may settle once after a jump
   }
 };
 test('reduced motion: everything is there and nothing moves', async ({ page }) => {

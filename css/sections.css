@@ -237,6 +237,7 @@ html:not(.js) .crex{pointer-events:none}
 .case.open .dl{transform:rotateY(-91deg)}
 .case.open .dr{transform:rotateY(91deg)}
 .case.open .door::after{opacity:.92}
+.case.open .door{pointer-events:none}
 /* light behind the leaves: a blade first, then the whole doorway, then the text */
 .glow{position:absolute;z-index:1;inset:0;border-radius:12px;background:linear-gradient(90deg,#c98f12 10%,#e8b01c 10% 25%,#fad65a 25% 40%,#ffe9ac 40% 60%,#fad65a 60% 75%,#e8b01c 75% 90%,#c98f12 90%);pointer-events:none}
 .case.open .glow{opacity:0;transition:opacity .36s .5s ease-out}

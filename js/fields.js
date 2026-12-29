@@ -1,5 +1,5 @@
 // Number fields, rolling numbers and the verdict stamp, shared by the calculator and the ads dial.
-import { el, rnd, outCubic } from './utils.js';
+import { clamp, el, rnd, outCubic } from './utils.js';
 import { Q, ticker } from './quality.js';
 import { audio } from './audio.js';
 import { profit, breakEven } from './math.js';
@@ -47,11 +47,11 @@ export function roll(node, to, fmt, ms = 300) {
   const from = node._v;
   node._to = to;
   if (!ms || Q.still || !isFinite(to) || !isFinite(from) || from === to) { rolls.delete(node); node._v = to; const t = fmt(to); if (node.textContent !== t) node.textContent = t; return; }
-  rolls.set(node, { from, to, fmt, ms, t: 0 });
-  if (!off) off = ticker.add(dt => {
+  rolls.set(node, { from, to, fmt, ms, t0: performance.now() }); // real time: an answer must not slow down with the frames
+  if (!off) off = ticker.add(() => {
+    const now = performance.now();
     rolls.forEach((r, n) => {
-      r.t += dt * 1000;
-      const k = Math.min(1, r.t / r.ms), v = k === 1 ? r.to : r.from + (r.to - r.from) * outCubic(k);
+      const k = clamp((now - r.t0) / r.ms, 0, 1), v = k === 1 ? r.to : r.from + (r.to - r.from) * outCubic(k);
       n._v = v; n.textContent = r.fmt(v);
       if (k === 1) rolls.delete(n);
     });
