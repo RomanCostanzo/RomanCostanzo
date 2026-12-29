@@ -15,15 +15,16 @@ export function noise(c, kind) {
   if (!m) buffers.set(c, m = {});
   if (m[kind]) return m[kind];
   const n = c.sampleRate * 2, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
-  let last = 0, p0 = 0, p1 = 0, p2 = 0, peak = 0;
+  let last = 0, p0 = 0, p1 = 0, p2 = 0, sum = 0;
   for (let i = 0; i < n; i++) {
     const w = Math.random() * 2 - 1;
     if (kind === 'brown') { last = (last + .02 * w) / 1.02; d[i] = last; }
     else if (kind === 'pink') { p0 = .99765 * p0 + w * .099046; p1 = .963 * p1 + w * .2965164; p2 = .57 * p2 + w * 1.0526913; d[i] = p0 + p1 + p2 + w * .1848; }
     else d[i] = w;
-    peak = Math.max(peak, Math.abs(d[i]));
+    sum += d[i] * d[i];
   }
-  for (let i = 0; i < n; i++) d[i] /= peak;
+  const k = .3 / Math.sqrt(sum / n); // same loudness every time, whatever the random draw
+  for (let i = 0; i < n; i++) d[i] = clamp(d[i] * k, -1, 1);
   return m[kind] = b;
 }
 function osc(c, out, type, f0, f1, t, dur, vol, attack = .002) {
@@ -59,18 +60,18 @@ export const RECIPES = {
     osc(c, o, 'sine', 2637 * k, 2637 * k, t, .15, .07 * gain);
   }],
   mint: [.42, (c, o, t) => {
-    hiss(c, o, 'white', 'bandpass', 900, 900, 1.2, t, .07, .22);
-    osc(c, o, 'sine', 220, 220, t, .22, .13);
-    osc(c, o, 'sine', 1320, 1320, t + .015, .4, .08);
+    hiss(c, o, 'white', 'bandpass', 900, 900, 1.2, t, .07, .5);
+    osc(c, o, 'sine', 220, 220, t, .24, .17);
+    osc(c, o, 'sine', 1320, 1320, t + .015, .4, .1);
   }],
-  crack: [.26, (c, o, t) => [[0, 1], [.045, .7], [.11, .85]].forEach(([d, g]) => hiss(c, o, 'white', 'bandpass', 1800, 400, 1.1, t + d, .13, .42 * g))],
+  crack: [.26, (c, o, t) => [[0, 1], [.045, .7], [.11, .85]].forEach(([d, g]) => hiss(c, o, 'white', 'bandpass', 1800, 400, 1.1, t + d, .13, .96 * g))],
   stone: [.8, (c, o, t) => {
-    hiss(c, o, 'brown', 'lowpass', 240, 180, .7, t, .8, .5, .08);
+    hiss(c, o, 'brown', 'lowpass', 240, 180, .7, t, .8, .28, .08);
     osc(c, o, 'sine', 55, 48, t, .7, .1, .08);
   }],
   seal: [.16, (c, o, t) => {
-    hiss(c, o, 'white', 'highpass', 2500, 2500, .7, t, .09, .1);
-    osc(c, o, 'triangle', 500, 180, t, .16, .13);
+    hiss(c, o, 'white', 'highpass', 2500, 2500, .7, t, .09, .15);
+    osc(c, o, 'triangle', 500, 180, t, .16, .11);
   }],
   stamp: [.19, (c, o, t) => {
     osc(c, o, 'sine', 140, 60, t, .19, .26);
@@ -89,10 +90,10 @@ export const RECIPES = {
     vg.connect(osc(c, o, 'sine', 392, 388, t, .19, .16, .03).frequency);
     vg.connect(osc(c, o, 'sine', 330, 322, t + .16, .22, .16, .03).frequency);
   }],
-  wing: [.22, (c, o, t) => hiss(c, o, 'white', 'bandpass', 700, 560, .9, t, .22, .2, .01, true)],
+  wing: [.22, (c, o, t) => hiss(c, o, 'white', 'bandpass', 700, 560, .9, t, .22, .5, .01, true)],
   open: [.11, (c, o, t) => { osc(c, o, 'sine', 330, 440, t, .11, .08, .008); }],
   repair: [1.2, (c, o, t) => [220, 277.18, 329.63, 440].forEach((f, i) => {
-    osc(c, o, 'sine', f, f, t + i * .07, 1.2 - i * .07, .075, .02);
+    osc(c, o, 'sine', f, f, t + i * .07, 1.2 - i * .07, .09, .02);
     osc(c, o, 'triangle', f * 2, f * 2, t + i * .07, .5, .012, .01);
   })],
 };
@@ -119,6 +120,7 @@ function voice(name, opts, at) {
   const [dur, make] = RECIPES[name], g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
   if (p) { p.pan.value = clamp(((opts.x ?? innerWidth / 2) / innerWidth - .5) * .7, -.35, .35); g.connect(p).connect(master); }
   else g.connect(master);
+  if (name !== 'coin') g.gain.value = opts.gain ?? 1; // the coin recipe scales itself
   make(ctx, g, at, opts);
   voices.push({ end: at + dur, g });
   setTimeout(() => { g.disconnect(); p?.disconnect(); }, (at - now + dur) * 1000 + 250);
