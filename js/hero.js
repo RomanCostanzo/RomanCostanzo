@@ -44,7 +44,7 @@ export const setFooterOn = v => { footerOn = v; };
 function stillState() {
   played = true;
   root.classList.remove('intro', 'intro-short');
-  N.pin.classList.remove('go', 'wait');
+  N.pin.classList.remove('go', 'wait', 'wait-rex');
   finalNumbers();
   if (hasG) G.set([N.scene, N.rex, N.visual, '.hero-copy', '.hero .aq'], { clearProps: 'transform,opacity' });
   aq.still({ cracked: true });
@@ -132,7 +132,7 @@ function makeLines() {
   lines.setAttribute('class', 'leaklines'); lines.setAttribute('aria-hidden', 'true');
   lines.innerHTML = '<path pathLength="1"/><path pathLength="1"/><path pathLength="1"/>';
   $('.hero-shake').append(lines);
-  const ro = new ResizeObserver(() => { aq.place(); if (lines.classList.contains('on')) drawLines(true); });
+  const ro = new ResizeObserver(() => { aq.place(); ground(); if (lines.classList.contains('on')) drawLines(true); });
   ro.observe(N.pin); offs.push(() => ro.disconnect());
 }
 function drawLines(now = false) {
@@ -186,16 +186,26 @@ function bindScroll() {
   const spot = () => { const m = aq.mouth(), r = target.getBoundingClientRect(); a = { x: m.x, y: m.y + scrollY }; b = { x: r.left + r.width * .24, y: r.top + scrollY + r.height * .5 };
     const w = document.documentElement.clientWidth; side = w < 1000 ? (b.x < w / 2 ? 13 : w - 13) : null; };   // narrow pages: roll down the margin, never over the texts
   const g = ST.create({
-    trigger: '#top', start: () => 'bottom 92%', endTrigger: target, end: 'top 45%', scrub: true, onRefresh: spot,
+    trigger: '#top', start: () => 'bottom 92%', endTrigger: target, end: 'top 65%', scrub: true, onRefresh: spot,
     onUpdate: s => {
       if (!a) spot();
       const p = s.progress, q = outCubic(p) * .35 + p * .65, x = side === null ? a.x + (b.x - a.x) * p * p * (3 - 2 * p) + Math.sin(p * Math.PI * 3) * 26 * (1 - p) : a.x + (side - a.x) * ss(p, 0, .13) + (b.x - side) * ss(p, .9, 1), y = a.y + (b.y - a.y) * q;
       guide.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(p * 540).toFixed(0)}deg) scaleX(${Math.max(.2, Math.abs(Math.cos(p * 14))).toFixed(2)})`;
       guide.style.opacity = p <= .001 || p >= .995 ? 0 : Math.min(1, p * 14, (1 - p) * 60);
+      clearTimeout(parked); guide.classList.remove('parked');
+      if (p > .001 && p < .985) parked = setTimeout(() => guide.classList.add('parked'), 200); // at rest halfway it steps aside: never on top of a field
       const landed = p > .985;
       if (landed !== this_landed) { this_landed = landed; target.dispatchEvent(new CustomEvent('guide', { detail: landed })); }
     },
   });
   triggers.push(g);
 }
-let this_landed = false;
+let this_landed = false, parked = 0;
+
+/** Rex stands on the rim of the channel, at every size. */
+function ground() {
+  const y = n => { let t = 0; for (; n; n = n.offsetParent) t += n.offsetTop; return t; }, host = $('.hero .aq'), box = N.rex.offsetParent;
+  if (!box || !aq.canal.offsetHeight) return;
+  const rim = y(host) + aq.canal.offsetTop;
+  N.rex.style.setProperty('--foot', Math.round(y(box) + box.clientHeight - rim - 5) + 'px');
+}

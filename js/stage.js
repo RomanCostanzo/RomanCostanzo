@@ -55,6 +55,7 @@ function go(t, byHand = true) {
     leave(shown); shown = n;
     N.cards.forEach((c, i) => c.classList.toggle('front', i === n));
     N.dots.forEach((d, i) => i === n ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current'));
+    if (byHand) $('#flowLive').textContent = N.dots[n].getAttribute('aria-label');
   }
   if (Q.still) { pos = target; place(); return; }
   startLoop();
@@ -265,6 +266,7 @@ function bindComment() {
   const show = () => {
     if (performance.now() - last < 900) return;
     last = performance.now();
+    if (N.rex.getAttribute('aria-expanded') === 'true') { N.says.classList.remove('on', 'typing'); N.rex.setAttribute('aria-expanded', 'false'); return; }
     N.says.classList.add('on'); N.rex.setAttribute('aria-expanded', 'true');
     rex(N.rex).pose('wave');
     if (Q.still) return;

@@ -11,7 +11,7 @@ import { hasG, scroll, watch } from './scroll.js';
 
 const G = window.gsap, ST = window.ScrollTrigger;
 const WIDE = '(min-width:981px)', PIN = WIDE + ' and (min-height:701px)';
-const COINS = [8, 4, 3], AT = [.05, .37, .67];         // coins per door, pin progress that opens each door
+const COINS = [8, 4, 3], AT = [.02, .18, .36];         // coins per door, pin progress that opens each door
 const CRACK = 'M22 0 26 12 17 22 27 34 20 45 25 58M17 22 6 27 2 36M27 34 38 37 44 47';
 const CUT = [[-82, 9], [-24, -8], [30, 7], [96, -9], [150, 8], [214, -7]];  // seal wedges: angle, jag
 
@@ -76,7 +76,7 @@ function setHost(wide) {
 /* ---------- when a door opens ---------- */
 function pinMode() {
   const check = s => { if (performance.now() > hold) AT.forEach((p, i) => { if (s.progress >= p) request(doors[i]); }); };
-  st = ST.create({ trigger: pinBox, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, anticipatePin: 1, refreshPriority: 1, onUpdate: check, onRefresh: check });
+  st = ST.create({ trigger: pinBox, start: 'top top', end: () => '+=' + Math.round(innerHeight * 1.8), pin: true, anticipatePin: 1, refreshPriority: 1, onUpdate: check, onRefresh: check });
   return () => { st.kill(true); st = null; };
 }
 function freeMode() {
@@ -117,7 +117,7 @@ function play(d) {
   d.seal.setAttribute('aria-expanded', 'true');
   const at = Math.max(.3, walk(d.i) - .12), spot = el('i', 'spot'), fx = el('div', 'fx');
   fx.setAttribute('aria-hidden', 'true'); fx.append(spot); d.c.append(fx);
-  next = performance.now() / 1000 + at + 1.45;
+  next = performance.now() / 1000 + at + .75; // the next lens starts while the last coins still fall
   const w = d.c.offsetWidth, h = d.c.offsetHeight, side = Math.min(w * .62, 260);
   d.tls.push(G.timeline({ onComplete: () => finish(d) })
     // the lens light slides over the seal
@@ -184,14 +184,14 @@ function walk(k, leap = false) {
   if (k === slot) { owl.hop(); return .42; }
   const all = [walker, ...doors.map(d => d.c)], left = () => all.map(n => n.getBoundingClientRect().left), was = left();
   G.killTweensOf(all); G.set(all, { clearProps: 'transform' });
-  const steps = leap ? 1 : Math.min(3, Math.abs(k - slot) + 1), one = leap ? .72 : .4, T = steps * one;
+  const steps = leap ? 1 : Math.min(3, Math.abs(k - slot) + 1), one = leap ? .6 : .28, T = steps * one;
   body.dataset.slot = slot = k;
   const now = left(), dx = was[0] - now[0], tl = G.timeline();
   all.forEach((n, i) => { if (i && Math.abs(was[i] - now[i]) > 1) G.fromTo(n, { x: was[i] - now[i] }, { x: 0, duration: T, ease: 'power2.inOut', clearProps: 'transform' }); });
   G.set(walker, { x: dx });
   for (let s = 0; s < steps; s++) {
     tl.to(walker, { x: dx * (1 - (s + 1) / steps), duration: one * .8, ease: leap ? 'sine.inOut' : 'power1.inOut' }, s * one + one * .12);
-    if (leap) tl.to(walker, { y: -150, duration: .3, ease: 'power2.out' }, .08).add(() => { owl.el.classList.add('mir'); }, .38).to(walker, { y: 0, duration: .28, ease: 'power2.in' }, .38);
+    if (leap) tl.to(walker, { y: -150, duration: .25, ease: 'power2.out' }, .06).add(() => { owl.el.classList.add('mir'); }, .31).to(walker, { y: 0, duration: .25, ease: 'power2.in' }, .31);
     else tl.add(() => { owl.hop(); }, s * one);
   }
   tl.set(walker, { clearProps: 'transform' });
@@ -216,7 +216,7 @@ function finale(quiet = false) {
   audio.play('wing', { x: innerWidth * .7 });
   if (!wide) owl.hop();
   setTimeout(() => { if (Q.still) return; if (wide) { owl.hop(); dustAt($('.rx-shadow', walker), 9); } owl.pose('present'); }, T * 1000);
-  setTimeout(() => { drawLine(); sec.classList.add('done'); }, T * 700);
+  setTimeout(() => { drawLine(); sec.classList.add('done'); }, T * 250);
   setTimeout(() => owl.pose('lens'), 5200);
 }
 /** Crack to crack: along the lintels when the doors are in a row, down the right side when they are stacked. */

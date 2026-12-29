@@ -1,5 +1,5 @@
 // The tools: three slabs of black marble, a light that circles the main one, and one living miniature at a time.
-import { $, $$, clamp, el, fine, lerp, rnd } from './utils.js';
+import { $, $$, clamp, el, fine, lerp } from './utils.js';
 import { Q, ticker } from './quality.js';
 import { rex } from './rex.js';
 import { audio } from './audio.js';
@@ -30,7 +30,7 @@ export default {
   },
   /** Motion off: the slabs are down, every miniature shows its finished state. */
   pause() {
-    cards.forEach(c => { c.tw.classList.add('set'); c.t = [0, 0, 0, 0]; c.a = [0, 0, 0, 0]; c.slab.style.transform = ''; c.tool.classList.remove('hot'); $$('.tdust', c.tw).forEach(d => d.remove()); });
+    cards.forEach(c => { c.tw.classList.add('set'); c.t = [0, 0, 0, 0]; c.a = [0, 0, 0, 0]; c.slab.style.transform = ''; c.tool.classList.remove('hot'); });
     offTilt?.(); offTilt = null; hot = null; landed = true;
     pick(); lap?.pause();
   },
@@ -53,29 +53,12 @@ function bindEntry(c) {
   tw.addEventListener('animationend', e => { if (e.target === tw) set(); }, { signal: ac.signal });
 }
 function touch({ tw }) {
-  const r = tw.getBoundingClientRect(), on = y => y > 0 && y < innerHeight + 10;
-  if (on(r.bottom)) dustLine(tw, 1); else if (on(r.top)) dustLine(tw, -1);
+  const r = tw.getBoundingClientRect();
   if (landed || r.top > innerHeight || r.bottom < 0) return;
   landed = true;
   audio.play('stone', { x: r.left + r.width / 2, gain: .35 });
   owl?.hop();
 }
-/** Dust pressed out from under one edge (-1 top, 1 bottom): a thin line, and a cloud at each corner. */
-function dustLine(tw, side) {
-  const box = el('div', 'tdust', '<b></b>' + '<i></i>'.repeat(18)), w = tw.offsetWidth, [line, ...puffs] = box.children;
-  box.setAttribute('aria-hidden', 'true');
-  box.style[side < 0 ? 'top' : 'bottom'] = side < 0 ? '3px' : '-8px';
-  line.animate([{ transform: 'scaleX(.5)', opacity: 0 }, { transform: 'scaleX(.96)', opacity: .8, offset: .25 }, { transform: 'scaleX(1.05)', opacity: 0 }], { duration: 420, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'both' });
-  puffs.forEach((n, i) => {
-    const dir = i % 2 ? 1 : -1, u = Math.floor(i / 2) / 8, far = 1 - u * u * .9, z = lerp(7, 24, far * far) * rnd(.8, 1.15); // u 0 = corner, 1 = middle
-    n.style.cssText = `width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;left:${(w / 2 + dir * (w / 2 - 6) * far - z / 2).toFixed(1)}px;top:${(-z / 2).toFixed(1)}px;background:${['#d9c48e', '#a98d52', '#efe0b4'][i % 3]}`;
-    const x = dir * far * rnd(18, 62), y = side * rnd(4, 20) * (.6 + far * .5), at = (p, s, o) => ({ transform: `translate(${(x * p).toFixed(1)}px,${(y * p).toFixed(1)}px) scale(${s})`, opacity: 1, offset: o });
-    n.animate([at(0, .3, 0), at(.62, 1, .3), at(1, 0, 1)], { duration: rnd(460, 680), easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'both' });
-  });
-  tw.append(box);
-  setTimeout(() => box.remove(), 720);
-}
-
 /* ---------- a light runs along the gold rim: a spot behind the stone, so only the rim shows it ---------- */
 function makeLap(slab) {
   const c = el('i', 't-lap', '<i></i>');

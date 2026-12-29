@@ -114,7 +114,7 @@ function flow() {
     if (phase === 'leak') {
       if (c.r || c.lost || x < s.exit - z * .3) return;
       c.lost = true;
-      if (x < s.exit + z) f.spawn(s.exit + rnd(-3, 3), s.rim + z * .5, rnd(-18, 26), 20, { grow: .16, quiet: true });
+      if (x < s.exit + z) f.spawn(s.exit + rnd(-3, 3), s.rim + z * .5, rnd(-18, 26), 20, { grow: .16, quiet: true, floor: () => null });
     } else if (phase === 'fill') { if (x < front) c.r = 0; }
     else if (front) { const d = front - x; if (d > 0 && d < 120) c.k = 1 + .7 * Math.sin(Math.PI * d / 120); } // the light lifts each coin once
   });

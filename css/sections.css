@@ -47,7 +47,7 @@
 .chip-in{display:flex;align-items:center;gap:9px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--card);color:var(--dk);box-shadow:0 16px 26px -16px rgba(20,12,0,.8);font:700 14px/1.15 Inter,system-ui,sans-serif;white-space:nowrap}
 .chip-in .ic{width:30px;height:30px;flex:none}.chip-in .ic svg{width:16px;height:16px}
 .chip-in b{margin-left:auto;color:#d8332a;font:900 18px/1 Nunito,system-ui,sans-serif}
-.hero-rex{position:absolute;left:0;bottom:4px;z-index:3}
+.hero-rex{position:absolute;left:0;bottom:var(--foot,4px);z-index:3} /* --foot: the rim of the channel, measured in hero.js */
 .puff{position:absolute;left:46%;bottom:0;width:0;height:0}
 .puff i{position:absolute;width:var(--z);height:var(--z);margin:calc(var(--z)/-2);border-radius:50%;background:#ffe9b0;animation:puff .7s var(--ease-out) both}
 @keyframes puff{from{transform:none;opacity:.95}to{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
@@ -85,6 +85,18 @@
 .cgrid{display:grid;gap:24px;grid-template-areas:"form" "rex" "out";align-items:start}
 .cform{grid-area:form}.cout{grid-area:out;position:relative}
 .crex{grid-area:rex;position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:center;--sw:clamp(164px,49vw,216px);--rw:clamp(118px,34vw,156px)}
+/* phones: the scale, Rex and the result stay under the header while the fields move */
+.cmini{display:none}
+@media(max-width:759.98px) and (min-height:521px){
+ .cgrid{display:flex;flex-direction:column;align-items:stretch}
+ .crex{order:-1;position:sticky;top:calc(var(--hd) - 9px + env(safe-area-inset-top,0px));z-index:8;align-items:center;justify-content:space-between;--sw:clamp(88px,27vw,112px);--rw:clamp(62px,19vw,78px);margin-inline:calc(var(--gx)*-1) calc(var(--gr)*-1);padding:9px var(--gr) 9px var(--gx);background:#17120a;box-shadow:inset 0 2px 0 #3a2c15,inset 0 -3px 0 #a8740a,0 6px 0 #0a0704}
+ .crex .rex{order:3;margin:0}
+ .cmini{display:block;flex:1;min-width:0;padding-left:16px}
+ .cmini small{display:block;font:600 13px/1.25 Inter,system-ui,sans-serif;color:var(--mute)}
+ .cmini b{display:block;margin-top:3px;font:900 28px/1.05 Nunito,system-ui,sans-serif;color:var(--gold2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+ .crex:has(.scale[data-band=good]) .cmini b{color:#5fd68c}.crex:has(.scale[data-band=bad]) .cmini b{color:var(--red2)}
+ .cform :is(input,summary,label),.cout input{scroll-margin-top:calc(var(--hd) + 170px)}
+}
 @media(min-width:760px){.cgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"form out" "rex out";grid-template-rows:auto 1fr}.crex{--sw:clamp(200px,25vw,250px);--rw:clamp(136px,18vw,184px)}}
 @media(min-width:1000px){.cgrid{column-gap:clamp(18px,2vw,32px);grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr) clamp(212px,20.8vw,330px);grid-template-areas:"form out rex";grid-template-rows:auto}.crex{--sw:100%;--rw:clamp(134px,13.1vw,208px);display:block;margin-top:clamp(20px,5vw,76px)}}
 @media(min-width:1560px){.cgrid{column-gap:28px;grid-template-columns:minmax(0,.98fr) minmax(0,1.02fr) 268px}.crex{--rw:172px}}
@@ -151,8 +163,8 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border:0;border-radiu
 .lines{margin:0;padding:0;list-style:none}
 .lines li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #eee8db;font:600 15px/1.3 Inter,system-ui,sans-serif;color:#3a3630}
 .lines li b{font:800 16px/1.3 Inter,system-ui,sans-serif;color:#1c1c20;font-variant-numeric:tabular-nums;text-align:right;flex:0 0 auto;max-width:70%}
-.lines li.sub{padding:4px 0 4px 14px;border:0;font-size:13px;color:#7a7468}.lines li.sub b{font-size:13px;font-weight:700;color:#7a7468}
-.lines li.gift b{color:#b85a1c}
+.lines li.sub{padding:4px 0 4px 14px;border:0;font-size:13px;color:#746e62}.lines li.sub b{font-size:13px;font-weight:700;color:#746e62}
+.lines li.gift b{color:#ad5219}
 .verdict{display:flex;align-items:center;gap:14px;margin-top:16px;flex-wrap:wrap}
 .stamp{display:inline-block;padding:10px 16px;border-radius:12px;border:3px solid;font:900 19px/1 Nunito,system-ui,sans-serif;letter-spacing:.03em;transform:rotate(-5deg);white-space:nowrap;box-shadow:0 12px 26px -14px rgba(0,0,0,.7)}
 .v-good{background:#178a45;color:#fff;border-color:#0b4f25}.v-thin{background:#f3b61f;color:#141414;border-color:#141414}.v-bad{background:#d32f26;color:#fff;border-color:#6d120c}
@@ -276,7 +288,7 @@ html:not(.js) .crex{pointer-events:none}
  .lhead,.lbody{display:contents}
  .lhead .sh{margin-bottom:24px}
  .ltotal,.lrex{position:sticky;top:calc(var(--hd) - 9px + env(safe-area-inset-top,0px))}
- .ltotal{z-index:8;height:var(--bar);margin-inline:calc(var(--gx)*-1) calc(var(--gr)*-1);padding:0 var(--gr) 0 calc(var(--gx) + 94px);border-radius:0;background:#17120a;box-shadow:inset 0 2px 0 #3a2c15,inset 0 -3px 0 #a8740a,0 6px 0 #0a0704}
+ .ltotal{z-index:8;min-height:var(--bar);margin-inline:calc(var(--gx)*-1) calc(var(--gr)*-1);padding:0 var(--gr) 0 calc(var(--gx) + 94px);border-radius:0;background:#17120a;box-shadow:inset 0 2px 0 #3a2c15,inset 0 -3px 0 #a8740a,0 6px 0 #0a0704}
  .done .ltotal{box-shadow:inset 0 2px 0 #3a2c15,inset 0 -3px 0 #fad65a,0 6px 0 #0a0704}
  .ltotal{display:grid;grid-template-columns:auto 1fr;align-items:baseline;align-content:center;gap:1px 9px}
  .ltotal>div{display:contents}
@@ -391,10 +403,7 @@ html:not(.js) .leaks :is(.door,.seal),.still .leaks:not(.armed) :is(.door,.seal)
 .js #tools .tw.set{animation:none}
 .tw:nth-child(odd){--tip:-.8deg}.tw:nth-child(even){--tip:.7deg}
 @keyframes slab{0%{opacity:0;transform:translateY(-34px) scale(1.045) rotate(var(--tip));animation-timing-function:var(--ease-heavy)}22%{opacity:1}70%{opacity:1;transform:translateY(0) scale(1) rotate(calc(var(--tip)*.28));animation-timing-function:cubic-bezier(.5,0,.8,.6)}82%{transform:translateY(3px) rotate(0);animation-timing-function:var(--ease-out)}100%{opacity:1;transform:none}}
-.tdust{position:absolute;left:0;right:0;height:0;z-index:-1;pointer-events:none}
-.tdust i{position:absolute;border-radius:50%}
-.tdust b{position:absolute;left:0;right:0;top:-1px;height:3px;border-radius:3px;background:#efe0b4}
-.still .t-lap,.still .t-glow,.still .tdust{display:none}
+.still .t-lap,.still .t-glow{display:none}
 /* ---------- layouts ---------- */
 @media(max-width:699.98px){.tool-in{gap:14px;padding:24px 22px 26px}.badges{align-self:auto}.tool-in .feats{order:1}.tool-in .tctas{margin-top:0;padding-top:0}.mini{height:178px}#tools .tw{--d:0s!important}}
 @media(min-width:700px){
@@ -565,7 +574,7 @@ html:not(.js) .flow{margin-inline:0}
 .scn .rex,.scn .rex *{pointer-events:none}
 .scn i{display:block}
 .vcard:not(.on) .rex *{animation:none!important}
-.scn .ill{position:absolute;z-index:2;left:0;right:0;top:0;height:var(--lab);display:grid;place-items:center;padding:.5cqw 2cqw 0;font-size:4.45cqw;line-height:1.16;letter-spacing:-.005em}
+.scn .ill{position:absolute;z-index:2;left:0;right:0;top:0;min-height:var(--lab);display:grid;place-items:center;padding:.5cqw 2cqw 0;font-size:4.45cqw;line-height:1.16;letter-spacing:-.005em}
 @container scene (max-width:285px){.scn{--lab:15.4cqw}.scn .ill{font-size:max(11px,5.5cqw);padding:1.3cqw 18.6cqw 0}}
 .scn .far{left:-4cqw;right:-4cqw;bottom:0;height:62cqw;background:url(../assets/aq-far.svg) repeat-x 6cqw 0/auto 100%}
 .scn .blob{background:var(--blob);border-radius:46% 54% 42% 58%/52% 44% 56% 48%}
@@ -608,7 +617,7 @@ html:not(.js) .flow{margin-inline:0}
 .trail>path{stroke:#8a5a0e;stroke-width:1.7;stroke-dasharray:0 3.3}
 .trail mask path{stroke:#fff;stroke-width:5;stroke-dasharray:1 1.2}
 .stop{--z:11.5cqw;width:45cqw;padding:1.9cqw 2cqw 2.3cqw 8.6cqw;border-radius:5cqw;background:var(--card);color:var(--dk);box-shadow:0 2.6cqw 3cqw -2.2cqw rgba(60,36,0,.8)}
-.stop b{display:block;font-size:12cqw;line-height:.98;color:#d8332a}
+.stop b{display:block;white-space:nowrap;font-size:12cqw;line-height:.98;color:#d8332a}
 .stop span:last-child{display:block;font:700 max(10.5px,5cqw)/1.15 Inter,system-ui,sans-serif;white-space:nowrap}
 .stop .ic{position:absolute;left:-5.6cqw;top:50%;margin-top:-5.75cqw;box-shadow:0 0 0 1cqw var(--card)}
 .k1{right:3cqw;top:3.6cqw}.k2{left:3cqw;top:25.6cqw}.k3{right:3cqw;top:48.6cqw}
@@ -637,7 +646,7 @@ html:not(.js) .flow{margin-inline:0}
 .sparks{left:68cqw;top:36cqw}.sparks i{position:absolute;left:-3cqw;top:-.6cqw;width:6cqw;height:1.2cqw;border-radius:1cqw;background:#fff6e0;opacity:0}
 .s3 .rex[data-pose=wave]{--wr:-30deg}
 .s3 .rxw{left:1.5cqw;bottom:calc(var(--lab) - 1cqw);width:46cqw;transform-origin:50% 100%}
-.pline{position:absolute;left:0;right:0;bottom:0;height:var(--lab);display:grid;place-items:center;padding:0 2cqw;background:var(--card);color:var(--dk);font:700 max(11px,4.7cqw)/1.36 Inter,system-ui,sans-serif;text-align:center}
+.pline{position:absolute;left:0;right:0;bottom:0;min-height:var(--lab);display:grid;place-items:center;padding:0 2cqw;background:var(--card);color:var(--dk);font:700 max(11px,4.7cqw)/1.36 Inter,system-ui,sans-serif;text-align:center}
 @container scene (max-width:235px){.s3{--lab:32cqw}}
 /* ---------- FAQ: the calm zone ---------- */
 .fgrid{display:grid;gap:44px}
@@ -722,3 +731,14 @@ html:not(.js) .foot .aq::after{content:"";position:absolute;left:0;right:0;top:-
 .fspark i{position:absolute;width:16px;height:4px;margin:-2px 0;border-radius:3px;background:var(--gold2);transform-origin:0 50%;animation:fspk .55s var(--ease-out) both}
 .fspark i:nth-of-type(1){--a:-8deg}.fspark i:nth-of-type(2){--a:-38deg}.fspark i:nth-of-type(3){--a:-68deg}.fspark i:nth-of-type(4){--a:-98deg}.fspark i:nth-of-type(5){--a:-128deg}.fspark i:nth-of-type(6){--a:-158deg}.fspark i:nth-of-type(7){--a:-188deg}.fspark i:nth-of-type(8){--a:32deg}
 @keyframes fspk{0%{transform:rotate(var(--a)) translateX(26px) scaleX(.3);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateX(86px) scaleX(.6);opacity:0}}
+
+/* ---------- the same stone ledge under Rex in Tools and Comment REX ---------- */
+@media(min-width:700px){.trex::before{content:"";position:absolute;left:-9%;right:-9%;top:calc(100% - 5px);height:23px;border-radius:4px;background:url(../assets/aq-canal.svg) repeat-x center 0/auto 100%}}
+.srex::before{content:"";position:absolute;left:-6%;right:-6%;top:calc(100% - 5px);height:21px;border-radius:4px;background:url(../assets/aq-canal.svg) repeat-x center 0/auto 100%}
+/* ---------- forced colours (Windows high contrast) ---------- */
+@media(forced-colors:active){
+ .inp,.tog .sw,.ib,.btn,.fdots button,.stamp{border:1px solid ButtonText}
+ .inp:focus-within{outline:3px solid Highlight;outline-offset:2px}
+ .tog .sw,.tog .sw::after,input[type=range],.scale,.stack,.stack i{forced-color-adjust:none}
+ .giant{display:none}
+}

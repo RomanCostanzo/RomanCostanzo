@@ -28,11 +28,11 @@ function targetLine(r) {
 }
 
 /** Writes everything. ms = 0 while typing, ROLL for sliders, switches, arrow steps and blur. */
-function render(ms = 0) {
+function render(ms = 0, target = false) {
   const r = readCalc();
   if (!isFinite(r.keep) || !isFinite(r.margin) || !isFinite(r.gift)) return; // more digits than a price can have: keep the last true result
   const [label, words] = verdict(r), put = (k, v, f = money) => roll(id(k), v, x => f(x), ms);
-  put('oKeep', r.keep, signed); put('oMargin', r.margin, pct); put('oTotal', r.total); put('oFees', -r.fees, signed);
+  put('oKeep', r.keep, signed); put('oKeep2', r.keep, signed); put('oMargin', r.margin, pct); put('oTotal', r.total); put('oFees', -r.fees, signed);
   put('oLf', r.lf); put('oTx', r.fTx); put('oPp', r.fPp); put('oOff', r.fOff); put('oCost', -r.K, signed); put('oGift', r.gift);
   N.keep.classList.toggle('neg', r.keep < 0);
   N.keep.style.setProperty('--n', Math.max(5, signed(r.keep).length));
@@ -51,13 +51,14 @@ function render(ms = 0) {
   if (first) { calm = band; return; }
   clearTimeout(calmT);
   if (band !== calm) calmT = setTimeout(() => { calm = band; if (band === 'good') pour(); else if (band === 'bad') slip(); }, 240);
-  say(`You keep per order: ${signed(r.keep)}. Margin: ${pct(r.margin)}. ${label}.`);
+  say(target ? N.targ.textContent : `You keep per order: ${signed(r.keep)}. Margin: ${pct(r.margin)}. ${label}.`);
 }
 
 /* ---------- sliders ---------- */
 function slide(n) {
   const at = v => (v - n.min) / (n.max - n.min), k = at(n.value);
   n.style.setProperty('--k', k.toFixed(4));
+  n.setAttribute('aria-valuetext', n.value + '%');
   n.style.setProperty('--turn', ((k - at(n.defaultValue)) * (n.clientWidth - 44) / (Math.PI * 34) * 360).toFixed(0)); // a coin that really rolls
 }
 function syncDisc(fromSlider) {
@@ -132,7 +133,7 @@ function landed(on, quiet) {
   if (!seen.coin) audio.play('coin', { x: N.scale.getBoundingClientRect().left + panX() * unit(), gain: .6 });
   seen.coin = true;
 }
-const guideIsHere = () => !hasG || Q.still || N.scale.getBoundingClientRect().top <= innerHeight * .45;
+const guideIsHere = () => !hasG || Q.still || N.scale.getBoundingClientRect().top <= innerHeight * .65;
 
 /* ---------- the receipt unrolls once ---------- */
 function unroll() {
@@ -145,7 +146,7 @@ function unroll() {
 
 export default {
   init() {
-    Object.assign(N, { form: id('calcForm'), disc: id('cDisc'), discR: id('cDiscR'), tm: id('cTm'), keep: id('oKeep'), stamp: id('oStamp'), out: $('#calculator .cout'), note: $('#calculator .exn'), scale: id('calcScale'), beam: id('sBeam'), panL: id('sPanL'), panR: id('sPanR'), weight: id('sWeight'), landed: id('sLanded') });
+    Object.assign(N, { form: id('calcForm'), disc: id('cDisc'), discR: id('cDiscR'), tm: id('cTm'), targ: id('oTarget'), keep: id('oKeep'), stamp: id('oStamp'), out: $('#calculator .cout'), note: $('#calculator .exn'), scale: id('calcScale'), beam: id('sBeam'), panL: id('sPanL'), panR: id('sPanR'), weight: id('sWeight'), landed: id('sLanded') });
     N.paid = $$('.pile use', N.panL).reverse(); N.fees = $$('.pile use', N.panR).reverse();
     owl = rex('#calcRex'); say = announcer(id('calcLive'));
     N.field = new CoinField(N.scale, { pad: PAD, size: () => clamp(19 * unit(), 13, 20) });
@@ -160,9 +161,10 @@ export default {
       if (t.type === 'checkbox') audio.play('tap', { x: t.getBoundingClientRect().left });
       render(t.type === 'text' && e.isTrusted ? 0 : ROLL); // real typing answers at once; arrow steps and blur are sent by bindFields
     });
-    on(N.tm, 'input', e => { tick(e); render(ROLL); });
+    on(N.tm, 'input', e => { tick(e); render(ROLL, true); });
     on(N.scale, 'guide', e => landed(e.detail));
-    on(N.out, 'focusin', unroll);
+    // keyboard: open the receipt at once and bring the focused control back into view
+    on(N.out, 'focusin', e => { if (!N.out.classList.contains('furled')) return; N.out.classList.remove('furled'); e.target.scrollIntoView({ block: 'center', behavior: 'instant' }); });
     offs.push(watch(N.stamp, v => { seen.stamp = v; }, .6), watch(N.note, v => { seen.note = v; if (v && owed) { owed = false; replay(N.note, 'lit'); } }, .6));
     offs.push(watch(N.scale, v => { S.live = v; if (v) { S.met = true; wake(); } else { clearTimeout(calmT); calm = band; if (S.met) rest(); } }, .25));
     if (!Q.still && N.out.getBoundingClientRect().top > innerHeight * .8) { N.out.classList.add('furled'); offs.push(once(N.out, unroll, 0, '0px 0px -30% 0px')); }
