@@ -1,6 +1,6 @@
 // Social: three short scenes in a turning carousel, the struck REX coins, and the example comment.
 // Every scene rests on its last frame in plain HTML and CSS; the timelines leave it and come back to it.
-import { $, $$, clamp, replay } from './utils.js';
+import { $, $$, clamp, replay, steps } from './utils.js';
 import { Q, ticker } from './quality.js';
 import { EXAMPLE } from './config.js';
 import { rex, popCoins } from './rex.js';
@@ -164,7 +164,7 @@ function profit(c) {
     .fromTo(q('.chan i:not(.few)'), { xPercent: -44.444 }, { xPercent: 0, duration: 5.9, ease: 'power1.out' }, .5).fromTo(q('.few'), { xPercent: -44.444 }, { xPercent: 0, duration: 5.9, ease: 'power1.out' }, .5)
     .set(q('.n1'), { xPercent: -45.7, scale: 2.308, opacity: 1 }, .5).set(q('.n1 .ic'), { scale: .6, xPercent: 62 }, .5)
     .fromTo(q('.n1'), { yPercent: 560 }, { yPercent: 119.8, duration: .95, ease: 'power3.out' }, .65)
-    .fromTo(o, { s: 0 }, { s: S.sales, duration: .95, onUpdate: () => { n1.textContent = '$' + Math.round(o.s / 4) * 4; } }, .65)
+    .fromTo(o, { s: 0 }, { s: S.sales, duration: .95, onUpdate: () => { n1.textContent = '$' + steps(o.s, S.sales, 4); } }, .65)
     .add(() => owl.hop(), 1.55)
   // the crack
     .set(q('.n2 b'), { opacity: 1 }, 2).fromTo(hole, { scale: 0 }, { scale: 1, duration: .16, ease: 'back.out(2)' }, 2.32)
@@ -178,7 +178,7 @@ function profit(c) {
   // what was sold steps back, what is left takes its place and counts down
     .fromTo(q('.n2'), { opacity: 0, yPercent: 22 }, { opacity: 1, yPercent: 0, duration: .28 }, 2.95).add(() => { n2.textContent = '$' + S.sales; }, 2.69)
     .to(q('.n1'), { xPercent: 0, yPercent: 0, scale: 1, opacity: .82, duration: .45, ease: 'power3.inOut' }, 2.65).to(q('.n1 .ic'), { scale: 1, xPercent: 0, duration: .45, ease: 'power3.inOut' }, 2.65)
-    .fromTo(o, { l: 0 }, { l: S.leak, duration: 1.2, ease: 'power1.inOut', onUpdate: () => { const v = Math.round(o.l); n2.textContent = '$' + (S.sales - v); tag.textContent = '−$' + v; } }, 3.1)
+    .fromTo(o, { l: 0 }, { l: S.leak, duration: 1.2, ease: 'power1.inOut', onUpdate: () => { const v = steps(o.l, S.leak, 2); n2.textContent = '$' + (S.sales - v); tag.textContent = '−$' + v; } }, 3.1)
     .to(q('.cr i:last-child'), { yPercent: 100, duration: .8, ease: 'power1.in' }, 2.6)
     .fromTo(q('.tag'), { opacity: 0, scale: .4, yPercent: 70, transformOrigin: '56% 100%' }, { opacity: 1, scale: 1, yPercent: 0, duration: .5, ease: 'back.out(1.4)' }, 3.05)
     .fromTo(thread, { strokeDashoffset: -1.08 }, { strokeDashoffset: 0, duration: .3 }, 3.25);

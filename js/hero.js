@@ -1,5 +1,5 @@
 // The hero: the channel fills, cracks, and the example numbers follow the coins.
-import { $, $$, clamp, fine, outCubic, el, rnd } from './utils.js';
+import { $, $$, clamp, fine, outCubic, el, rnd, steps } from './utils.js';
 import { Q, ticker } from './quality.js';
 import { EXAMPLE } from './config.js';
 import { rex } from './rex.js';
@@ -100,13 +100,13 @@ function play() {
     .add(() => { owl.pose('point'); owl.hop(); puff(); }, at + .97)
     // coins fill the channel while Sales counts up
     .add(() => aq.fill(950), at + .7)
-    .to(o, { s: S.sales, duration: .9, ease: 'power2.out', onUpdate: () => { out.sales.textContent = '$' + Math.round(o.s / 4) * 4; } }, at + .75) // steps of 4: no stray amounts on the way
+    .to(o, { s: S.sales, duration: .9, ease: 'power2.out', onUpdate: () => { out.sales.textContent = '$' + steps(o.s, S.sales, 4); } }, at + .75)
     // phones: the crack waits for the channel to be on screen, 1.6 s at most
     .add(() => { if (!small) return; let go = () => { go = null; seen(); clearTimeout(late); tl?.play(); }; const late = setTimeout(() => go?.(), 1600), seen = once(aq.canal, () => go?.(), .6); tl.pause(); offs.push(() => { seen(); clearTimeout(late); }); }, at + 1.72)
     // the crack
     .add(() => { aq.crack(); shake(3, .18); }, at + 1.75)
     .add(() => { out.bank.classList.remove('muted'); out.bank.classList.add('neg'); $('#rowBank').classList.add('flash'); $('#rowLeak').classList.add('show'); aq.field.lose(Math.max(6, Math.round(aq.field.lanes.length * S.leak / S.sales)), .055); }, at + 1.98)
-    .to(o, { l: S.leak, duration: .95, ease: 'power1.inOut', onUpdate: () => { const v = Math.round(o.l); out.bank.textContent = '$' + (S.sales - v); out.leak.textContent = '−$' + v; } }, at + 1.98)
+    .to(o, { l: S.leak, duration: .95, ease: 'power1.inOut', onUpdate: () => { const v = steps(o.l, S.leak, 2); out.bank.textContent = '$' + (S.sales - v); out.leak.textContent = '−$' + v; } }, at + 1.98)
     // three labels, each tied to the crack
     .add(() => { N.dash.classList.add('chips-on'); drawLines(); }, at + 2.85)
     .add(() => aq.leakEvery(1.2), at + 4.1);

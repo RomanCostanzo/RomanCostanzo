@@ -1,6 +1,6 @@
 // The three doors: Rex walks to each one, the seal breaks, the stone leaves open and the total grows.
 // The finished look is only CSS classes (.open, .done); everything here is the way to get there.
-import { $, $$, el, rnd, lerp } from './utils.js';
+import { $, $$, el, rnd, lerp, steps } from './utils.js';
 import { Q, ticker } from './quality.js';
 import { EXAMPLE } from './config.js';
 import { rex } from './rex.js';
@@ -61,7 +61,7 @@ export default {
   destroy() { mm?.revert(); offs.forEach(f => f()); offPump?.(); field?.destroy(); line.remove(); },
 };
 
-const fmt = v => '−$' + Math.round(v);
+const fmt = v => '−$' + steps(v, total._to ?? v, 2);
 /** Moves the page at once. ScrollTrigger is told too: it caches the position and its next refresh would put the old one back. */
 function shift(by) { scrollBy({ top: by, behavior: 'instant' }); if (hasG) ST.getScrollFunc(window)(scrollY); }
 const isWide = () => matchMedia(WIDE).matches;

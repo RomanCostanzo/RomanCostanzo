@@ -34,9 +34,11 @@ test('phone: scale, result and Rex stay in view while the discount moves', async
 test('doors: all three and the finale finish while the section is held, at a normal scroll pace', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await open(page, { q: 'mid' }); await ready(page);
   await page.evaluate(() => scrollTo({ top: document.querySelector('#leaks').getBoundingClientRect().top + scrollY - 500, behavior: 'instant' })); await page.waitForTimeout(500); await page.mouse.move(700, 450);
+  await page.evaluate(() => { const n = document.querySelector('#leakTotal'); window.__t = new Set(); new MutationObserver(() => window.__t.add(n.textContent)).observe(n, { childList: true, characterData: true, subtree: true }); });
   await page.evaluate(() => { window.__done = null; const k = () => { if (document.querySelector('#leaks').classList.contains('done')) window.__done = getComputedStyle(document.querySelector('.leaks-pin')).position; else requestAnimationFrame(k); }; k(); });
   for (let i = 0; i < 40 && !(await page.evaluate(() => window.__done)); i++) { await page.mouse.wheel(0, 100); await page.waitForTimeout(260); }
   expect(await page.evaluate(() => window.__done)).toBe('fixed');
+  const seen = await page.evaluate(() => [...window.__t]); expect(seen).toEqual(expect.arrayContaining(['−$78', '−$110', '−$130'])); expect(seen).not.toContain('−$39');
 });
 test('phone: the hero story waits for the visitor and nothing is blank meanwhile', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 }); await open(page, { q: 'mid' }); await ready(page); await page.waitForTimeout(3500);
