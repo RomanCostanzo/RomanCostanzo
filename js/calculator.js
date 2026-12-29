@@ -134,7 +134,7 @@ function landed(on, quiet) {
   if (!seen.coin) audio.play('coin', { x: N.scale.getBoundingClientRect().left + panX() * unit(), gain: .6 });
   seen.coin = true;
 }
-const guideIsHere = () => !hasG || Q.still || N.scale.getBoundingClientRect().top <= innerHeight * .65;
+const guideIsHere = () => !hasG || Q.still || N.scale.getBoundingClientRect().top <= innerHeight * .75;
 
 /* ---------- the receipt unrolls once ---------- */
 function unroll() {

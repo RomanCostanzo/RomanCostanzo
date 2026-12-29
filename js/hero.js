@@ -31,7 +31,7 @@ export const hero = {
     startIntro();
     bindScroll(); bindTilt();
   },
-  pause() { tl?.kill(); tl = null; triggers.forEach(t => t.kill()); triggers = []; tiltOff?.(); stillState(); },
+  pause() { clearTimeout(parked); tl?.kill(); tl = null; triggers.forEach(t => t.kill()); triggers = []; tiltOff?.(); stillState(); },
   resume() {
     stillState();
     aq.field.stream && (aq.field.quietLoss = true, aq.field.layStream()); // the coins spin again
@@ -82,7 +82,7 @@ function scene(covered) {
   else {
     // phones: the dashboard shows at once, the story waits until its numbers are on screen
     N.pin.classList.replace('wait', 'wait-rex');
-    offs.push(once(N.rex, start, .5));
+    offs.push(once(N.panel, start, Math.min(.9, innerHeight * .7 / N.panel.offsetHeight)));
   }
 }
 function play() {
@@ -101,8 +101,8 @@ function play() {
     // coins fill the channel while Sales counts up
     .add(() => aq.fill(950), at + .7)
     .to(o, { s: S.sales, duration: .9, ease: 'power2.out', onUpdate: () => { out.sales.textContent = '$' + steps(o.s, S.sales, 4); } }, at + .75)
-    // phones: the crack waits for the channel to be on screen, 1.6 s at most
-    .add(() => { if (!small) return; let go = () => { go = null; seen(); clearTimeout(late); tl?.play(); }; const late = setTimeout(() => go?.(), 1600), seen = once(aq.canal, () => go?.(), .6); tl.pause(); offs.push(() => { seen(); clearTimeout(late); }); }, at + 1.72)
+    // phones: the crack waits until the channel is on screen; until then the payout is simply pending
+    .add(() => { if (!small) return; tl.pause(); offs.push(once(aq.canal, () => tl?.play(), .3)); }, at + 1.72)
     // the crack
     .add(() => { aq.crack(); shake(3, .18); }, at + 1.75)
     .add(() => { out.bank.classList.remove('muted'); out.bank.classList.add('neg'); $('#rowBank').classList.add('flash'); $('#rowLeak').classList.add('show'); aq.field.lose(Math.max(6, Math.round(aq.field.lanes.length * S.leak / S.sales)), .055); }, at + 1.98)
@@ -189,7 +189,7 @@ function bindScroll() {
     const box = target.closest('.crex'); if (getComputedStyle(box).position === 'sticky') b.y += box.parentNode.getBoundingClientRect().top - box.getBoundingClientRect().top; // its place in the page, not under the header
     const w = document.documentElement.clientWidth; side = w < 1000 ? (b.x < w / 2 ? 13 : w - 13) : null; };   // narrow pages: roll down the margin, never over the texts
   const g = ST.create({
-    trigger: '#top', start: () => 'bottom 92%', endTrigger: target, end: 'top 65%', scrub: true, onRefresh: spot,
+    trigger: '#top', start: () => 'bottom 92%', endTrigger: target, end: 'top 75%', scrub: true, onRefresh: spot,
     onUpdate: s => {
       if (!a) spot();
       const p = s.progress, q = outCubic(p) * .35 + p * .65, x = side === null ? a.x + (b.x - a.x) * p * p * (3 - 2 * p) + Math.sin(p * Math.PI * 3) * 26 * (1 - p) : a.x + (side - a.x) * ss(p, 0, .13) + (b.x - side) * ss(p, .9, 1), y = a.y + (b.y - a.y) * q;
