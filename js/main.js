@@ -9,9 +9,10 @@ import { scroll, dust } from './scroll.js';
 import { hero } from './hero.js';
 
 window.__reOK = true;
+document.documentElement.classList.add('js'); // on a very slow line the safety timer in <head> has already taken it away
 applyConfig();
 coinImage();
-if (!Q.still) dust();
+dust();
 
 const live = [rexes, scroll, hero];
 const run = (m, k) => { try { m[k]?.(); } catch (e) { console.error(e); } };
@@ -19,11 +20,15 @@ const run = (m, k) => { try { m[k]?.(); } catch (e) { console.error(e); } };
 /* header switches */
 const motion = $('#motionBtn'), sound = $('#soundBtn');
 if (motion) {
-  const paint = () => motion.setAttribute('aria-pressed', String(Q.still));
+  let want = Q.still;
+  const paint = () => { want = Q.still; motion.setAttribute('aria-pressed', String(want)); };
   if (Q.reduced) motion.hidden = true;
   motion.hidden = Q.reduced;
   paint();
-  motion.addEventListener('click', () => { Q.setStill(!Q.still); paint(); });
+  motion.addEventListener('click', () => {
+    want = !want; motion.setAttribute('aria-pressed', String(want));
+    requestAnimationFrame(() => setTimeout(() => { if (Q.still !== want) Q.setStill(want); })); // answer first, then the heavier work
+  });
   Q.on(paint);
 }
 if (sound) audio.bind(sound);

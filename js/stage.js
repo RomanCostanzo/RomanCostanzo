@@ -266,8 +266,7 @@ function bindComment() {
   const show = () => {
     if (performance.now() - last < 900) return;
     last = performance.now();
-    if (N.rex.getAttribute('aria-expanded') === 'true') { N.says.classList.remove('on', 'typing'); N.rex.setAttribute('aria-expanded', 'false'); return; }
-    N.says.classList.add('on'); N.rex.setAttribute('aria-expanded', 'true');
+    N.says.classList.add('on'); $('#flowLive').textContent = N.says.textContent.trim();
     rex(N.rex).pose('wave');
     if (Q.still) return;
     replay(N.says, 'typing');

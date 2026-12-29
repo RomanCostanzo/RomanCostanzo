@@ -30,6 +30,7 @@ function targetLine(r) {
 /** Writes everything. ms = 0 while typing, ROLL for sliders, switches, arrow steps and blur. */
 function render(ms = 0, target = false) {
   const r = readCalc();
+  if (Math.abs(r.keep) < .005) { r.keep = 0; r.margin = 0; } // less than half a cent is $0.00, not a loss
   if (!isFinite(r.keep) || !isFinite(r.margin) || !isFinite(r.gift)) return; // more digits than a price can have: keep the last true result
   const [label, words] = verdict(r), put = (k, v, f = money) => roll(id(k), v, x => f(x), ms);
   put('oKeep', r.keep, signed); put('oKeep2', r.keep, signed); put('oMargin', r.margin, pct); put('oTotal', r.total); put('oFees', -r.fees, signed);
@@ -170,7 +171,8 @@ export default {
     if (!Q.still && N.out.getBoundingClientRect().top > innerHeight * .8) { N.out.classList.add('furled'); offs.push(once(N.out, unroll, 0, '0px 0px -30% 0px')); }
     const ro = new ResizeObserver(() => { slide(N.discR); slide(N.tm); });
     ro.observe(N.discR); offs.push(() => ro.disconnect());
-    syncDisc(true); render(); first = false;
+    // typed before this file arrived? it stays
+    syncDisc(N.disc.value === N.disc.defaultValue); render(); first = false;
     landed(guideIsHere(), true);
     S.a = 0; place(); // it starts level and leans when the visitor arrives
     if (Q.still) rest();

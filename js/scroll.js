@@ -6,7 +6,7 @@ const G = window.gsap, ST = window.ScrollTrigger, L = window.Lenis;
 export const hasG = !!(G && ST);
 if (hasG) { G.registerPlugin(ST); ST.config({ ignoreMobileResize: true }); }
 
-let lenis = null, bar, head, offRaf, refreshT = 0, revIO, ambIO;
+let lenis = null, aim = null, bar, head, offRaf, refreshT = 0, revIO, ambIO;
 
 export const scroll = {
   init() {
@@ -22,26 +22,37 @@ export const scroll = {
     if (!Q.still) startLenis();
     document.addEventListener('click', e => {
       const a = e.target.closest('a[href^="#"]');
-      if (!a) return;
+      if (!a || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       const id = a.getAttribute('href'), t = id === '#top' ? 0 : $(id);
       if (t === null) return;
       e.preventDefault();
+      const url = t ? id : location.pathname + location.search;
+      if (t ? location.hash !== id : location.hash) history.pushState(null, '', url);
       this.goTo(t);
       if (t) { if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
     });
+    // the page can grow while it is on its way (a section arrives, the doors are pinned): aim again
+    if (hasG) ST.addEventListener('refresh', () => { if (aim && lenis) travel(); });
+    ['wheel', 'touchstart', 'keydown'].forEach(k => addEventListener(k, () => { aim = null; }, { passive: true }));
+    addEventListener('popstate', () => { aim = null; });
     addEventListener('load', () => this.refresh());
     document.fonts?.ready.then(() => this.refresh());
   },
   /** Scroll to an element (or 0). */
   goTo(t, offset = 0) {
-    const y = t === 0 ? 0 : Math.max(0, Math.round(t.getBoundingClientRect().top + scrollY - head.offsetHeight + offset));
-    if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: Q.still ? 'auto' : 'smooth' });
+    aim = { t, offset };
+    travel();
   },
   refresh() { if (!hasG) return; clearTimeout(refreshT); refreshT = setTimeout(() => ST.refresh(), 120); },
   pause() { stopLenis(); $$('.rv,.sec').forEach(e => e.classList.add('in')); },
   resume() { startLenis(); },
   destroy() { stopLenis(); removeEventListener('scroll', onScroll); revIO?.disconnect(); ambIO?.disconnect(); },
 };
+
+function travel() {
+  const { t, offset } = aim, y = t === 0 ? 0 : Math.max(0, Math.round(t.getBoundingClientRect().top + scrollY - head.offsetHeight + offset));
+  if (lenis) lenis.scrollTo(y, { duration: 1.2, onComplete: () => { aim = null; } }); else scrollTo({ top: y, behavior: Q.still ? 'auto' : 'smooth' });
+}
 
 function startLenis() {
   if (lenis || !hasG || !L) return;

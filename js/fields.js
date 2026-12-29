@@ -5,7 +5,14 @@ import { audio } from './audio.js';
 import { profit, breakEven } from './math.js';
 
 const q = id => document.getElementById(id);
-export const num = (node, def = 0) => { const v = parseFloat(String(node.value).replace(',', '.')); return isFinite(v) ? v : def; };
+/** "1,200" and "1,234.50" are US thousands, "12,50" is a decimal comma. */
+export function parse(text) {
+  let s = String(text).replace(/[^0-9.,]/g, '');
+  s = /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s) ? s.replace(/,/g, '') : s.replace(/,/g, '.');
+  const i = s.indexOf('.');
+  return parseFloat(i < 0 ? s : s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, ''));
+}
+export const num = (node, def = 0) => { const v = parse(node.value); return isFinite(v) ? v : def; };
 
 /** What the calculator says right now, read from the fields. */
 export const readCalc = () => profit({
@@ -18,21 +25,21 @@ export const readAds = () => breakEven({ price: num(q('aPrice')), profit: num(q(
 export function bindFields(root) {
   root.querySelectorAll('input[data-dec]').forEach(n => {
     if (n.dataset.last !== undefined) return;
-    const dec = +n.dataset.dec, lim = x => { if (n.dataset.min !== undefined) x = Math.max(+n.dataset.min, x); if (n.dataset.max !== undefined) x = Math.min(+n.dataset.max, x); return x; };
+    const dec = +n.dataset.dec, lim = x => { x = Math.max(+(n.dataset.min ?? 0), x); if (n.dataset.max !== undefined) x = Math.min(+n.dataset.max, x); return x; };
     const fire = () => n.dispatchEvent(new Event('input', { bubbles: true }));
-    n.dataset.last = n.value;
+    n.dataset.last = isFinite(parse(n.value)) ? n.value : n.defaultValue;
     n.addEventListener('input', () => {
       const v = n.value, c = n.selectionStart;
-      let t = v.replace(/,/g, '.').replace(/[^0-9.]/g, '');
+      let t = v.replace(/[^0-9.,]/g, '');
       const i = t.indexOf('.');
-      if (i > -1) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/\./g, '');
+      if (i > -1) t = t.slice(0, i + 1) + t.slice(i + 1).replace(/[.,]/g, '');
       if (t !== v) { n.value = t; try { n.setSelectionRange(c, c); } catch (e) { /* not a text field */ } }
     });
-    n.addEventListener('blur', () => { const v = parseFloat(n.value), was = n.value; n.value = isFinite(v) ? lim(v).toFixed(dec) : n.dataset.last; n.dataset.last = n.value; if (n.value !== was) fire(); });
+    n.addEventListener('blur', () => { const v = parse(n.value), was = n.value; n.value = isFinite(v) ? lim(v).toFixed(dec) : n.dataset.last; n.dataset.last = n.value; if (n.value !== was) fire(); });
     n.addEventListener('keydown', e => {
       if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
       e.preventDefault();
-      const st = parseFloat(n.dataset.step) || 1, v = parseFloat(n.value) || 0;
+      const st = parseFloat(n.dataset.step) || 1, v = parse(n.value) || 0;
       n.value = lim(v + (e.key === 'ArrowUp' ? st : -st)).toFixed(dec);
       fire();
     });

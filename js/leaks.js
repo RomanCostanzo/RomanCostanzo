@@ -39,6 +39,8 @@ export default {
     if (Q.still || !hasG) { finishAll(); return; }
     total._v = 0; total.textContent = fmt(0);
     offs.push(watch(sec, v => { seen = v; if (!v) leave(); }));
+    // the visitor is already past this section (a link to a section below, a reload): open doors, no pin, the page does not move
+    if (sec.getBoundingClientRect().bottom < innerHeight / 2) finishAll();
     mm = G.matchMedia();
     mm.add({ pin: PIN, free: 'not all and ' + PIN, wide: WIDE }, ({ conditions: c }) => {
       setHost(c.wide);

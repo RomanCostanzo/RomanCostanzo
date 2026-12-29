@@ -64,9 +64,62 @@ test('forced colours: fields, switch and focus stay visible', async ({ page, bro
   const r = await page.evaluate(() => { const f = document.querySelector('#calcForm input[type=text]'); f.focus(); const c = getComputedStyle(f.closest('.inp')), s = getComputedStyle(document.querySelector('.tog .sw')); return { b: c.borderTopWidth, o: c.outlineStyle, s: s.borderTopWidth }; });
   expect(r).toEqual({ b: '1px', o: 'solid', s: '1px' });
 });
-test('screen readers: scenes are named, the comment bubble opens and closes', async ({ page }) => {
+test('screen readers: scenes are named, the example comment is spoken', async ({ page }) => {
   await open(page, { q: 'mid' }); await ready(page); await jump(page, '#comment-rex'); await page.waitForTimeout(900);
   await page.locator('.fnav button').last().click(); await expect(page.locator('#flowLive')).toHaveText(/^Scene 2/);
-  const rex = page.locator('.srex'); await rex.focus(); await page.keyboard.press('Enter'); await expect(rex).toHaveAttribute('aria-expanded', 'true');
-  await page.waitForTimeout(1000); await page.keyboard.press('Enter'); await expect(rex).toHaveAttribute('aria-expanded', 'false');
+  const rex = page.locator('.srex'); await rex.focus(); await page.keyboard.press('Enter'); await expect(page.locator('#flowLive')).toHaveText(/REX/); await expect(page.locator('#rexSays')).toHaveClass(/on/);
+});
+
+/* ---------- second round: code and phone ---------- */
+test.describe('touch', () => {
+  test.skip(({ browserName }) => browserName === 'firefox', 'touch emulation is not available in Firefox');
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  test('phone: right after the calculator link every field answers a tap', async ({ page }) => {
+    await open(page, { q: 'mid' }); await ready(page);
+    await page.locator('.hero-copy a[href="#calculator"]').first().tap(); await page.waitForTimeout(1900);
+    await page.locator('#cPrice').tap(); expect(await page.evaluate(() => document.activeElement.id)).toBe('cPrice');
+    const s = await page.locator('#cDiscR').boundingBox(); await page.touchscreen.tap(s.x + s.width * .8, s.y + s.height / 2);
+    await expect(page.locator('#cDisc')).not.toHaveValue('20');
+    await page.locator('.tog').first().tap(); expect(await page.locator('#cOff').isChecked()).toBe(true);
+    await page.locator('#calcForm summary').tap(); expect(await page.locator('#calcForm details').evaluate(d => d.open)).toBe(true);
+  });
+});
+for (const id of ['tools', 'ads', 'comment-rex', 'faq']) test(`a link straight to #${id} lands on it, a reload stays there`, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await open(page, { q: 'mid', hash: '#' + id }); await ready(page); await page.waitForTimeout(500);
+  expect(Math.abs(await top(page, '#' + id) - 72)).toBeLessThan(24);
+  await page.reload(); await ready(page); await page.waitForTimeout(500);
+  expect(Math.abs(await top(page, '#' + id) - 72)).toBeLessThan(24);
+});
+test('header link clicked early still lands; Ctrl+click is left alone; Back returns', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 }); await open(page, { q: 'mid', wait: 'load' }); await page.waitForTimeout(400);
+  await page.locator('.nav a[href="#faq"]').click(); await ready(page); await page.waitForTimeout(1800);
+  expect(Math.abs(await top(page, '#faq') - 72)).toBeLessThan(24); expect(await page.evaluate(() => location.hash)).toBe('#faq');
+  await page.goBack(); await page.waitForTimeout(700); expect(await page.evaluate(() => location.hash + (scrollY < 400))).toBe('true');
+  expect(await page.evaluate(() => { const a = document.querySelector('.nav a[href="#ads"]'); let kept = null; addEventListener('click', e => { kept = !e.defaultPrevented; e.preventDefault(); }, { once: true }); a.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true })); return kept; })).toBe(true);
+});
+test('numbers typed the US way or with a decimal comma mean what the visitor means', async ({ page }) => {
+  await open(page, { q: 'still' }); await ready(page);
+  const type = async (id, v) => { await page.locator(id).fill(''); await page.locator(id).pressSequentially(v); await page.locator(id).blur(); return page.locator(id).inputValue(); };
+  expect(await type('#cPrice', '1,200')).toBe('1200.00'); expect(await page.locator('#oTotal').textContent()).toBe('$960.00');
+  expect(await type('#cPrice', '1,234.50')).toBe('1234.50'); expect(await type('#cPrice', '12,50')).toBe('12.50'); expect(await type('#cPrice', '25.00')).toBe('25.00');
+  await page.locator('#calcForm summary').click(); await page.locator('#fTx').fill('0'); for (let i = 0; i < 3; i++) await page.locator('#fTx').press('ArrowDown');
+  expect(+(await page.locator('#fTx').inputValue())).toBe(0);
+});
+test('less than half a cent is not a loss', async ({ page }) => {
+  await open(page, { q: 'still' }); await ready(page);
+  await page.locator('#cPrice').fill('18.59'); await page.locator('#cCost').fill('13.01'); await page.waitForTimeout(100);
+  expect(await page.locator('#oKeep').textContent()).toBe('$0.00'); expect(await page.locator('#oSay').textContent()).not.toContain('costs you');
+});
+test('typed before the calculator script arrives: kept', async ({ page }) => {
+  await page.route(/js\/calculator[^/]*\.js/, async r => { await new Promise(f => setTimeout(f, 2500)); r.continue(); });
+  await open(page, { q: 'mid' }); await page.locator('#cDisc').fill('45'); await page.locator('#cPrice').fill('12,50'); await ready(page);
+  expect(await page.locator('#cDisc').inputValue()).toMatch(/^45/); expect(await page.locator('#oTotal').textContent()).toBe('$6.88');
+});
+test('Pause: the button answers at once, Rex is on his feet, motion comes back', async ({ page }) => {
+  await open(page, { q: 'mid' }); await page.waitForFunction(() => window.__reOK); await page.waitForTimeout(700);
+  const b = page.locator('#motionBtn'); await b.click(); await expect(b).toHaveAttribute('aria-pressed', 'true'); await page.waitForTimeout(400);
+  expect(await page.evaluate(() => document.documentElement.classList.contains('still'))).toBe(true);
+  await b.click(); await page.waitForTimeout(600);
+  expect(await page.evaluate(() => [document.documentElement.classList.contains('still'), document.querySelector('.hero-rex').dataset.pose])).toEqual([false, 'point']);
 });

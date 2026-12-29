@@ -139,6 +139,7 @@ input[type=range]::-moz-range-thumb{width:44px;height:44px;border:0;border-radiu
 .furled .paper,.unfurl .paper{overflow:hidden;--up:calc(66px - 100%);--dn:calc(100% - 66px)}
 .furled .redge,.unfurl .redge{--up:calc(66px - 100%)}
 .furled .paper,.furled .redge{transform:translateY(var(--up))}.furled .receipt{transform:translateY(var(--dn))}
+.furled .paper,.furled .redge{pointer-events:none} /* rolled up it lies over the form: taps must reach the fields */
 .furled .redge::before{opacity:1}.furled .redge::after{opacity:0}
 .unfurl .paper,.unfurl .redge{animation:unrollA var(--t-enter) cubic-bezier(.45,.05,.3,1) both}
 .unfurl .receipt{animation:unrollB var(--t-enter) cubic-bezier(.45,.05,.3,1) both}
@@ -252,8 +253,9 @@ html:not(.js) .crex{pointer-events:none}
 .case.open .door::after{opacity:.92}
 .case.open .door{pointer-events:none}
 /* light behind the leaves: a blade first, then the whole doorway, then the text */
-.glow{position:absolute;z-index:1;inset:0;border-radius:12px;background:linear-gradient(90deg,#c98f12 10%,#e8b01c 10% 25%,#fad65a 25% 40%,#ffe9ac 40% 60%,#fad65a 60% 75%,#e8b01c 75% 90%,#c98f12 90%);pointer-events:none}
-.case.open .glow{opacity:0;transition:opacity .36s .5s ease-out}
+.glow{position:absolute;z-index:1;inset:0;border-radius:12px;background:linear-gradient(90deg,#a8650a,#e29a14 20%,#ffc93f 40%,#ffe59a 50%,#ffc93f 60%,#e29a14 80%,#a8650a);pointer-events:none}
+/* the warm light thins to a blade and goes out: the text appears from the sides inwards */
+.case.open .glow{opacity:0;transform:scaleX(.03);transition:transform .5s .36s cubic-bezier(.5,0,.2,1),opacity .16s .72s ease-out}
 .fx{position:absolute;z-index:4;inset:0;overflow:hidden;border-radius:12px;pointer-events:none}
 .spot{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle,rgba(255,227,154,.42) 0 40%,rgba(250,214,90,.3) 41% 68%,rgba(232,176,28,.26) 69%);box-shadow:inset 0 0 0 3px rgba(255,246,224,.85);opacity:0}
 /* the seal: a real button */
@@ -737,8 +739,10 @@ html:not(.js) .foot .aq::after{content:"";position:absolute;left:0;right:0;top:-
 .srex::before{content:"";position:absolute;left:-6%;right:-6%;top:calc(100% - 5px);height:21px;border-radius:4px;background:url(../assets/aq-canal.svg) repeat-x center 0/auto 100%}
 /* ---------- forced colours (Windows high contrast) ---------- */
 @media(forced-colors:active){
- .inp,.tog .sw,.ib,.btn,.fdots button,.stamp{border:1px solid ButtonText}
+ .inp,.tog .sw,.ib,.btn,.stamp{border:1px solid ButtonText}
  .inp:focus-within{outline:3px solid Highlight;outline-offset:2px}
- .tog .sw,.tog .sw::after,input[type=range],.scale,.stack,.stack i{forced-color-adjust:none}
+ .tog .sw,.tog .sw::after,input[type=range],.scale,.stack,.stack i,.fdots button::before{forced-color-adjust:none}
  .giant{display:none}
 }
+/* wide screens: the leak texts fill their stone frame */
+@media(min-width:1200px) and (min-height:760px){.case p:not(.fix){font-size:17px;line-height:1.52}.case p.fix{font-size:15px}}

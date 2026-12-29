@@ -26,14 +26,15 @@ export const hero = {
     aq = new Aqueduct($('.hero .aq'), { crack: crackX });
     makeLines();
     offs.push(watch($('.hero .aq'), v => audio.ambience(v || footerOn), .05));
+    bindMagnet();
     if (Q.still || !hasG) { stillState(); return; }
     startIntro();
-    bindScroll(); bindTilt(); bindMagnet();
+    bindScroll(); bindTilt();
   },
   pause() { tl?.kill(); tl = null; triggers.forEach(t => t.kill()); triggers = []; tiltOff?.(); stillState(); },
   resume() {
     stillState();
-    aq.field.stream && (aq.field.quietLoss = true);
+    aq.field.stream && (aq.field.quietLoss = true, aq.field.layStream()); // the coins spin again
     aq.leakEvery(1.2); bindScroll(); bindTilt();
   },
   destroy() { this.pause(); offs.forEach(f => f()); aq.destroy(); lines.remove(); guide?.remove(); },
@@ -46,6 +47,7 @@ function stillState() {
   root.classList.remove('intro', 'intro-short');
   N.pin.classList.remove('go', 'wait', 'wait-rex');
   finalNumbers();
+  owl.pose('point');
   if (hasG) G.set([N.scene, N.rex, N.visual, '.hero-copy', '.hero .aq'], { clearProps: 'transform,opacity' });
   aq.still({ cracked: true });
   requestAnimationFrame(() => { drawLines(true); });
@@ -184,6 +186,7 @@ function bindScroll() {
   let a = null, b = null, side = null;
   const ss = (p, f, t) => { const k = clamp((p - f) / (t - f), 0, 1); return k * k * (3 - 2 * k); };
   const spot = () => { const m = aq.mouth(), r = target.getBoundingClientRect(); a = { x: m.x, y: m.y + scrollY }; b = { x: r.left + r.width * .24, y: r.top + scrollY + r.height * .5 };
+    const box = target.closest('.crex'); if (getComputedStyle(box).position === 'sticky') b.y += box.parentNode.getBoundingClientRect().top - box.getBoundingClientRect().top; // its place in the page, not under the header
     const w = document.documentElement.clientWidth; side = w < 1000 ? (b.x < w / 2 ? 13 : w - 13) : null; };   // narrow pages: roll down the margin, never over the texts
   const g = ST.create({
     trigger: '#top', start: () => 'bottom 92%', endTrigger: target, end: 'top 65%', scrub: true, onRefresh: spot,

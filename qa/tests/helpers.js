@@ -1,13 +1,13 @@
 const { test, expect } = require('playwright/test');
 const LABEL = 'Illustrative example, not a customer result';
 /** Opens the page and collects every console and page error. */
-async function open(page, { q = '', path = '', wait = 'load' } = {}) {
+async function open(page, { q = '', path = '', hash = '', wait = 'load' } = {}) {
   const errors = [];
   page.on('pageerror', e => errors.push('page: ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
   page.on('requestfailed', r => { if (!/ERR_ABORTED|NS_BINDING_ABORTED|cancelled/i.test(r.failure()?.errorText || '')) errors.push('request: ' + r.url()); });
   page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
-  await page.goto('/' + path + (q ? '?q=' + q : ''), { waitUntil: wait });
+  await page.goto('/' + path + (q ? '?q=' + q : '') + hash, { waitUntil: wait });
   return errors;
 }
 /** Waits until every section module has started. */
