@@ -8,7 +8,7 @@ export const fine = () => matchMedia('(hover: hover) and (pointer: fine)').match
 export const outCubic = k => 1 - Math.pow(1 - k, 3);
 export const wait = ms => new Promise(r => setTimeout(r, ms));
 
-/** Counting up in steps, so that amounts we never show ($590, $39) are not even passed through. Ends exactly on `end`. */
+/** Counts up in steps, so that an amount we never show is not even passed through. Ends exactly on `end`. */
 export const steps = (v, end, n) => v >= end ? end : Math.round(v / n) * n;
 export const money = (v, d = 2) => '$' + Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 export const signed = (v, d = 2) => (v < 0 ? '−' : '') + money(v, d);

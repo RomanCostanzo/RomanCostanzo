@@ -8,7 +8,7 @@ const q = id => document.getElementById(id);
 /** "1,200" and "1,234.50" are US thousands, "12,50" is a decimal comma. */
 export function parse(text) {
   let s = String(text).replace(/[^0-9.,]/g, '');
-  s = /^\d{1,3}(,\d{3})+(\.\d*)?$/.test(s) ? s.replace(/,/g, '') : s.replace(/,/g, '.');
+  s = /^[1-9]\d{0,2}(,\d{3})+(\.\d*)?$/.test(s) ? s.replace(/,/g, '') : s.replace(/,/g, '.');
   const i = s.indexOf('.');
   return parseFloat(i < 0 ? s : s.slice(0, i + 1) + s.slice(i + 1).replace(/\./g, ''));
 }

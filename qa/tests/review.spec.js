@@ -104,7 +104,7 @@ test('numbers typed the US way or with a decimal comma mean what the visitor mea
   await open(page, { q: 'still' }); await ready(page);
   const type = async (id, v) => { await page.locator(id).fill(''); await page.locator(id).pressSequentially(v); await page.locator(id).blur(); return page.locator(id).inputValue(); };
   expect(await type('#cPrice', '1,200')).toBe('1200.00'); expect(await page.locator('#oTotal').textContent()).toBe('$960.00');
-  expect(await type('#cPrice', '1,234.50')).toBe('1234.50'); expect(await type('#cPrice', '12,50')).toBe('12.50'); expect(await type('#cPrice', '25.00')).toBe('25.00');
+  expect(await type('#cPrice', '1,234.50')).toBe('1234.50'); expect(await type('#cPrice', '12,50')).toBe('12.50'); expect(await type('#cPrice', '0,125')).toBe('0.13'); expect(await type('#cPrice', '25.00')).toBe('25.00');
   await page.locator('#calcForm summary').click(); await page.locator('#fTx').fill('0'); for (let i = 0; i < 3; i++) await page.locator('#fTx').press('ArrowDown');
   expect(+(await page.locator('#fTx').inputValue())).toBe(0);
 });
