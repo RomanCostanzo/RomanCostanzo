@@ -163,7 +163,7 @@ function profit(c) {
     .fromTo(q('.chan i:not(.few)'), { xPercent: -44.444 }, { xPercent: 0, duration: 5.9, ease: 'power1.out' }, .5).fromTo(q('.few'), { xPercent: -44.444 }, { xPercent: 0, duration: 5.9, ease: 'power1.out' }, .5)
     .set(q('.n1'), { xPercent: -45.7, scale: 2.308, opacity: 1 }, .5).set(q('.n1 .ic'), { scale: .6, xPercent: 62 }, .5)
     .fromTo(q('.n1'), { yPercent: 560 }, { yPercent: 119.8, duration: .95, ease: 'power3.out' }, .65)
-    .fromTo(o, { s: 0 }, { s: S.sales, duration: .95, onUpdate: () => { n1.textContent = '$' + Math.round(o.s); } }, .65)
+    .fromTo(o, { s: 0 }, { s: S.sales, duration: .95, onUpdate: () => { n1.textContent = '$' + Math.round(o.s / 4) * 4; } }, .65)
     .add(() => owl.hop(), 1.55)
   // the crack
     .set(q('.n2 b'), { opacity: 1 }, 2).fromTo(hole, { scale: 0 }, { scale: 1, duration: .16, ease: 'back.out(2)' }, 2.32)
@@ -241,7 +241,7 @@ function price(c) {
     .fromTo(toss, { yPercent: -135 }, { yPercent: 0, duration: .85, ease: 'bounce.out' }, .6).fromTo(big, { rotationY: -540 }, { rotationY: 0, duration: .7 }, .55)
     .fromTo(die, { yPercent: 0 }, { yPercent: 5, duration: .2, ease: 'power1.out' }, 1.5).to(die, { yPercent: pct(63, 70), duration: .23, ease: 'power3.in' }, hit - .23)
     .set(q('.fc b'), { opacity: 1 }, hit).to(die, { yPercent: pct(63, 70), duration: .16 }, hit).to(die, { yPercent: 0, duration: .5, ease: 'power2.inOut' }, hit + .18)
-    .to(toss, { scaleY: .93, yPercent: 3, duration: .07 }, hit).to(toss, { scaleY: 1, yPercent: 0, duration: .22, ease: 'back.out(3)' }, hit + .08)
+    .to(toss, { scaleY: .93, yPercent: 3, duration: .07 }, hit).to(toss, { scaleY: 1, yPercent: 0, duration: .11, ease: 'power2.out' }, hit + .08)
     .to(rw, { yPercent: -13, duration: .18 }, hit + .03).to(rw, { yPercent: 0, duration: .2, ease: 'power2.in' }, hit + .21)
     .fromTo(q('.halo'), { scale: .9, opacity: 1 }, { scale: 1.7, opacity: 0, duration: .6 }, hit)
     .add(() => owl.pose('wave'), hit + .45)

@@ -23,7 +23,7 @@
 .dash-scene{position:relative;z-index:2;width:min(100%,430px);margin-inline:auto;perspective:1300px}
 .dash-float,.dash-tilt,.dash{transform-style:preserve-3d}
 .dash{position:relative}
-.panel{position:relative;border-radius:24px;background:var(--card);color:var(--dk);overflow:hidden;box-shadow:0 44px 70px -38px rgba(20,12,0,.9),0 0 0 1px rgba(0,0,0,.06)}
+.panel{position:relative;border-radius:24px;background:var(--card);color:var(--dk);overflow:hidden;overflow:clip;box-shadow:0 44px 70px -38px rgba(20,12,0,.9),0 0 0 1px rgba(0,0,0,.06)}
 .panel::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(340px circle at var(--mx,50%) var(--my,0%),rgba(255,213,107,.34),rgba(255,213,107,0) 70%);opacity:0;transition:opacity .4s}
 @media(hover:hover){.hero-visual:hover .panel::after{opacity:1}}
 .pbar{display:flex;align-items:center;gap:8px;height:46px;padding:0 18px;background:#121214;color:var(--gold2);font:800 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em}
@@ -78,6 +78,7 @@
 .offer{margin-top:18px;max-width:560px;font:700 15px/1.45 Inter,system-ui,sans-serif;color:var(--gold2)}
 .offer small{display:block;margin-top:6px;font:500 13px/1.45 Inter,system-ui,sans-serif;color:var(--mute)}
 .tool-in .offer{margin-top:0}
+.panel .ill{position:sticky;z-index:2;top:calc(var(--hd) + env(safe-area-inset-top,0px))} /* stays with the numbers while they scroll away */
 .ill{display:block;padding:8px 18px;background:#fff1c9;color:#4a3608;font:700 13px/1.3 Inter,system-ui,sans-serif;text-align:center}
 /* ---------- CALCULATOR ---------- */
 .calc{background:linear-gradient(180deg,#050505,#0b0a08 50%,#050505)}
@@ -653,9 +654,9 @@ html:not(.js) .flow{margin-inline:0}
 .guar h3{margin-top:26px;font-size:clamp(26px,2.6vw,34px)}
 .guar p{margin-top:12px;color:#d9d1bd}
 .rex.live.grex[data-pose=calm] .rx-idle{animation:gbreath 4.4s ease-in-out infinite}
-@keyframes gbreath{50%{transform:scale(1.008,.988)}}
+@keyframes gbreath{50%{transform:scale(1.01)}}
 .grex.nod1 .rx-move{animation:gnod .62s ease-in-out}
-@keyframes gnod{0%,100%{transform:none}32%{transform:translateY(1.2%) rotate(-5.5deg) scale(1.012,.97)}64%{transform:rotate(2deg)}}
+@keyframes gnod{0%,100%{transform:none}32%{transform:translateY(1.2%) rotate(-5.5deg)}64%{transform:rotate(2deg)}}
 .faq-list{border-top:1px solid rgba(232,176,28,.26)}
 .faq-list details{border-bottom:1px solid rgba(232,176,28,.26)}
 .faq-list summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;margin:0 -12px;padding:20px 12px;font:800 clamp(18px,1.7vw,21px)/1.3 Nunito,system-ui,sans-serif;color:#fff;min-height:44px;transition:color var(--t-ui)}

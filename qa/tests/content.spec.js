@@ -1,5 +1,5 @@
 const fs = require('fs'), path = require('path');
-const { test, expect, open, ready, LABEL } = require('./helpers');
+const { test, expect, open, ready, jump, LABEL } = require('./helpers');
 const ROOT = path.join(__dirname, '..', '..'), SITE = path.join(ROOT, process.env.SITE_ROOT || 'dist');
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => /^(node_modules|qa|dist|\.git)$/.test(e.name) ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&nbsp;/g, ' ');
@@ -106,4 +106,37 @@ test('head: title, one h1, canonical, share card, structured data', async ({ pag
   expect(fs.statSync(path.join(SITE, new URL(m.og).pathname)).size).toBeLessThan(300 * 1024);
   expect(m.ld.map(x => x['@type']).sort()).toEqual(['FAQPage', 'Organization']);
   expect(m.ld.find(x => x['@type'] === 'FAQPage').mainEntity.map(q => [q.name, q.acceptedAnswer.text])).toEqual(m.faq);
+});
+
+for (const [name, viewport] of [['desktop', { width: 1440, height: 900 }], ['phone', { width: 390, height: 844 }]]) {
+  test(`dashboard, cards and scenes never show the example numbers without their label (${name})`, async ({ page }) => {
+    await page.setViewportSize(viewport); await open(page, { q: 'mid' }); await ready(page);
+    // the whole count of the first scene: no forbidden amount, not even for one frame
+    await page.evaluate(() => { window.__v = new Set(); new MutationObserver(l => l.forEach(m => window.__v.add(m.target.textContent.trim()))).observe(document.body, { subtree: true, childList: true, characterData: true }); });
+    const bad = await page.evaluate(async label => {
+      const bad = new Set(), hd = document.querySelector('.top').getBoundingClientRect().bottom, w = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const op = e => { let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); if (c.visibility === 'hidden' || c.display === 'none') return 0; o *= +c.opacity; } return o; };
+      const on = e => { const r = e.getBoundingClientRect(); return r.width > 1 && r.bottom > hd + 6 && r.top < innerHeight - 4 && op(e) > .05; };
+      for (let y = 0; y < document.querySelector('#calculator').offsetTop; y += 24) {
+        scrollTo({ top: y, behavior: 'instant' }); await w(); await new Promise(r => setTimeout(r, y < 900 ? 90 : 10));
+        const l = document.querySelector('.panel .ill');
+        for (const id of ['hvSales', 'hvBank', 'hvLeak']) { const e = document.getElementById(id); if (on(e) && /[1-9]/.test(e.textContent) && !on(l) && l.getBoundingClientRect().top < innerHeight - 4) bad.add(id + ' at ' + y); }
+      }
+      return [...bad];
+    }, LABEL);
+    expect(bad).toEqual([]);
+    await page.waitForTimeout(1500);
+    const shown = await page.evaluate(() => [...window.__v]);
+    expect(shown.length).toBeGreaterThan(20);
+    expect(shown.filter(t => /\$590(?!\d)|\$39(?!\d)/.test(t))).toEqual([]);
+  });
+}
+test('Rex is never squashed for more than 200 ms or 8%', async ({ page }) => {
+  await open(page, { q: 'mid' }); await ready(page); await jump(page, '#tools'); await page.waitForTimeout(1500);
+  const r = await page.evaluate(() => new Promise(done => {
+    const n = document.querySelector('.trex .rx-idle'), t0 = performance.now(); let from = null, worst = 0, min = 1;
+    const k = now => { const m = new DOMMatrix(getComputedStyle(n).transform), sq = Math.abs(m.d - m.a) > .004; min = Math.min(min, m.d); if (sq) { from ??= now; worst = Math.max(worst, now - from); } else from = null; now - t0 > 5000 ? done({ worst, min }) : requestAnimationFrame(k); };
+    requestAnimationFrame(k);
+  }));
+  expect(r.worst).toBeLessThan(200); expect(r.min).toBeGreaterThanOrEqual(.92);
 });

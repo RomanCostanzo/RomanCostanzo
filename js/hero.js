@@ -76,16 +76,21 @@ function scene(covered) {
   N.pin.classList.add('wait');
   out.sales.textContent = '$0'; out.bank.textContent = '—'; out.bank.classList.remove('neg'); out.bank.classList.add('muted'); out.leak.textContent = '−$0';
   const start = () => { if (!played && !Q.still) { played = true; play(); } };
-  offs.push(once(N.panel, start, .3));
+  if (innerWidth >= 980) offs.push(once(N.panel, start, .3));
+  else {
+    // phones: the dashboard shows at once, the story waits until its numbers are on screen
+    N.pin.classList.replace('wait', 'wait-rex');
+    offs.push(once(N.rex, start, .5));
+  }
 }
 function play() {
-  const S = EXAMPLE, o = { s: 0, l: 0 }, at = 0;
+  const S = EXAMPLE, o = { s: 0, l: 0 }, at = 0, small = innerWidth < 980;
   aq.field.quietLoss = false;
   owl.pose('fly');
   tl = G.timeline();
-  tl.add(() => N.pin.classList.remove('wait'), at)
+  tl.add(() => N.pin.classList.remove('wait', 'wait-rex'), at)
     // dashboard rises and settles from 12 degrees
-    .fromTo(N.scene, { y: 90, opacity: 0, rotationX: 12, transformPerspective: 1300, transformOrigin: '50% 100%' }, { y: 0, opacity: 1, rotationX: 0, duration: .95, ease: 'back.out(1.25)' }, at + .1)
+    .fromTo(N.scene, small ? { y: 0 } : { y: 90, opacity: 0, rotationX: 12, transformPerspective: 1300, transformOrigin: '50% 100%' }, { y: 0, opacity: 1, rotationX: 0, duration: .95, ease: 'back.out(1.25)' }, at + .1)
     // Rex lands
     .fromTo(N.rex, { x: -150, y: -260, rotation: -16, opacity: 0 }, { x: 0, y: 0, rotation: 0, duration: .62, ease: 'power2.in' }, at + .35)
     .to(N.rex, { opacity: 1, duration: .12, ease: 'none' }, at + .35)
@@ -93,7 +98,9 @@ function play() {
     .add(() => { owl.pose('point'); owl.hop(); puff(); }, at + .97)
     // coins fill the channel while Sales counts up
     .add(() => aq.fill(950), at + .7)
-    .to(o, { s: S.sales, duration: .9, ease: 'power2.out', onUpdate: () => { out.sales.textContent = '$' + Math.round(o.s); } }, at + .75)
+    .to(o, { s: S.sales, duration: .9, ease: 'power2.out', onUpdate: () => { out.sales.textContent = '$' + Math.round(o.s / 4) * 4; } }, at + .75) // steps of 4: no stray amounts on the way
+    // phones: the crack waits for the channel to be on screen, 1.6 s at most
+    .add(() => { if (!small) return; let go = () => { go = null; seen(); clearTimeout(late); tl?.play(); }; const late = setTimeout(() => go?.(), 1600), seen = once(aq.canal, () => go?.(), .6); tl.pause(); offs.push(() => { seen(); clearTimeout(late); }); }, at + 1.72)
     // the crack
     .add(() => { aq.crack(); shake(3, .18); }, at + 1.75)
     .add(() => { out.bank.classList.remove('muted'); out.bank.classList.add('neg'); $('#rowBank').classList.add('flash'); $('#rowLeak').classList.add('show'); aq.field.lose(Math.max(6, Math.round(aq.field.lanes.length * S.leak / S.sales)), .055); }, at + 1.98)

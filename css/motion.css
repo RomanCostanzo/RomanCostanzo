@@ -28,7 +28,7 @@
 .hero-pin.go .kick,.hero-pin.go .lede,.hero-pin.go .ctas,.hero-pin.go .hero-copy .offer,.hero-pin.go .trust{animation:rise .7s var(--ease-out) both}
 .hero-pin.go .lede{animation-delay:.35s}.hero-pin.go .ctas{animation-delay:.42s}.hero-pin.go .hero-copy .offer{animation-delay:.5s}.hero-pin.go .trust{animation-delay:.58s}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
-.hero-pin.wait .dash-scene,.hero-pin.wait .hero-rex{opacity:0}
+.hero-pin.wait .dash-scene,.hero-pin:is(.wait,.wait-rex) .hero-rex{opacity:0}
 .js .prow.leak{opacity:0;transform:translateY(8px)}
 .js .prow.leak.show{opacity:1;transform:none;transition:opacity .4s,transform .5s var(--ease-out)}
 .js .chip-in{opacity:0;transform:scale(.6) translateY(10px)}

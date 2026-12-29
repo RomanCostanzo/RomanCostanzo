@@ -63,7 +63,7 @@ function bindTap(r) {
     r.lastTap = now;
     r.hop();
     const b = r.el.getBoundingClientRect();
-    popCoins(b.left + b.width * .48, b.top + b.height * .35, 6);
+    if (!r.el.closest('#faq')) popCoins(b.left + b.width * .48, b.top + b.height * .35, 6); // no falling coins in the calm part
     audio.play('hoot', { x: b.left + b.width / 2 });
     r.el.dispatchEvent(new CustomEvent('rextap', { bubbles: true }));
   });

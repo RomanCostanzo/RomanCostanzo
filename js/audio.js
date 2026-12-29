@@ -151,9 +151,9 @@ export const audio = {
       const s = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain();
       s.buffer = noise(ctx, 'pink'); s.loop = true;
       hp.type = 'highpass'; hp.frequency.value = 300; lp.type = 'lowpass'; lp.frequency.value = 900;
-      g.gain.value = 0; l.frequency.value = .23; lg.gain.value = .006;
-      l.connect(lg).connect(g.gain); l.start();
-      s.connect(hp).connect(lp).connect(g).connect(bus); s.start();
+      g.gain.value = 0; l.frequency.value = .23; lg.gain.value = .24;
+      const wave = ctx.createGain(); l.connect(lg).connect(wave.gain); l.start(); // the wave sits before the on/off gain, so off is silent
+      s.connect(hp).connect(lp).connect(wave).connect(g).connect(bus); s.start();
       amb = { s, g, l };
     }
     if (amb) { amb.g.gain.cancelScheduledValues(ctx.currentTime); amb.g.gain.setTargetAtTime(on ? .025 : 0, ctx.currentTime, .27); }

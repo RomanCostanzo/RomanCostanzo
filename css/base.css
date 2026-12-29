@@ -88,7 +88,7 @@ html:not(.js) .hsw,html:not(.js) .flowbar{display:none}html:not(.js) .top .btn{m
 .rex.live[data-pose=point] .rx-wri{animation:pointPulse .9s ease-in-out infinite alternate}
 .rex.live[data-pose=point] .rx-idle{animation:bob 2.1s ease-in-out infinite}
 @keyframes pointPulse{to{transform:rotate(-9deg)}}
-@keyframes bob{50%{transform:translateY(-3.2%) scaleY(1.012)}}
+@keyframes bob{50%{transform:translateY(-3.2%)}}
 .rex[data-pose=calc]{--wl:-10deg;--wr:-4deg}
 .rex[data-pose=calc][data-mood=good]{--wl:38deg;--wr:-48deg}
 .rex[data-pose=calc][data-mood=thin]{--wl:-6deg;--wr:10deg}
@@ -132,7 +132,7 @@ html:not(.js) .hsw,html:not(.js) .flowbar{display:none}html:not(.js) .top .btn{m
 .rex.nod1 .rx-move{animation:nod1 .6s ease-in-out}
 @keyframes nod1{0%,100%{transform:none}35%{transform:rotate(-4deg) translateY(1.5%)}65%{transform:rotate(1.5deg)}}
 @keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-@keyframes hop{0%,100%{transform:none}12%{transform:scale(1.07,.92)}42%{transform:translateY(-11%) scale(.97,1.04)}70%{transform:scale(1.06,.94)}84%{transform:none}}
+@keyframes hop{0%,8%,84%,100%{transform:none}4%{transform:scale(1.05,.95)}42%{transform:translateY(-11%)}70%{transform:none}74%{transform:scale(1.05,.95)}78%{transform:none}} /* each squash lasts 8% of the loop: under 170 ms */
 @keyframes hop1{0%,100%{transform:none}18%{transform:scale(1.06,.93)}50%{transform:translateY(-16%) scale(.97,1.04)}82%{transform:scale(1.05,.95)}}
 @keyframes shHop{0%,100%,84%{transform:none}42%{transform:scaleX(.72);opacity:.55}}
 @keyframes shake{0%,55%,100%{transform:none}62%{transform:rotate(-4deg)}72%{transform:rotate(4deg)}82%{transform:rotate(-3deg)}92%{transform:rotate(2deg)}}
