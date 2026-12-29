@@ -276,6 +276,8 @@ function bindComment() {
     if (!Q.still && e.detail === 0 && performance.now() - last > 900) { const b = N.rex.getBoundingClientRect(); rex(N.rex).hop(); popCoins(b.left + b.width * .48, b.top + b.height * .35, 6); audio.play('hoot', { x: b.left + b.width / 2 }); }
     show();
   };
-  N.rex.addEventListener('rextap', show); N.rex.addEventListener('click', click);
-  off.push(() => { N.rex.removeEventListener('rextap', show); N.rex.removeEventListener('click', click); });
+  // the word REX and the empty field answer too; keyboard and screen readers have the Rex button
+  const word = () => N.rex.click();
+  N.rex.addEventListener('rextap', show); N.rex.addEventListener('click', click); N.word?.addEventListener('click', word); N.says.addEventListener('click', word);
+  off.push(() => { N.rex.removeEventListener('rextap', show); N.rex.removeEventListener('click', click); N.word?.removeEventListener('click', word); N.says.removeEventListener('click', word); });
 }

@@ -322,7 +322,8 @@ html:not(.js) .leaks :is(.door,.seal),.still .leaks:not(.armed) :is(.door,.seal)
 #tools{background:radial-gradient(80% 52% at 74% 6%,#17110a,#050505 70%)}
 .thead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 30px;margin-bottom:clamp(20px,2.6vw,36px)}
 .thead .sh{margin-bottom:0}
-.trex{--rw:clamp(150px,34vw,210px);margin:0 auto 0 0}
+.trex{--rw:clamp(112px,33vw,210px);margin:0 auto 0 0}
+@media(max-width:699px){.thead{position:relative;margin-bottom:0;padding-bottom:22px}.thead .sub{max-width:calc(100% - var(--rx,136px));min-height:92px}.trex{position:absolute;z-index:2;right:6px;bottom:-7px;margin:0}}
 @media(min-width:700px){.thead{flex-wrap:nowrap}.thead .sh{flex:0 1 760px}.trex{margin:0}}
 .tgrid{display:grid;gap:30px 22px;align-items:stretch}
 .tw{position:relative;z-index:0;display:flex}
@@ -502,10 +503,9 @@ html:not(.js) .aform .use{display:none}
 /* the word REX: three struck coins, one turn on entry */
 .rexword{display:inline-flex;gap:.06em;vertical-align:middle;margin:-.1em 0 -.04em .02em;perspective:8em}
 .rexword>span{position:relative;display:block;width:1.04em;height:1.04em;transform-style:preserve-3d}
-.rexword b,.rexword>span::before,.rexword>span::after{content:"";position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;background:radial-gradient(circle,#ffd56b 0 63%,#a8740a 64% 70%,#d4af37 71%)}
-.rexword>span::after{inset:0 -.045em 0 .045em;background:#7d5a10;backface-visibility:visible;transform:translateZ(-.04em)}
-.rexword>span::before{transform:rotateY(180deg) translateZ(.08em)}
-.rexword b{display:grid;place-items:center;font-size:1em;font-weight:900;line-height:1;letter-spacing:0;color:#6b4508}
+.rexword b,.rexword>span::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#ffd56b 0 63%,#a8740a 64% 70%,#d4af37 71%)}
+.rexword>span::before{box-shadow:.045em 0 0 #7d5a10;transform:translateZ(-.04em)} /* back and edge in one; the letter is painted last in every engine */
+.rexword b{display:grid;-webkit-backface-visibility:hidden;backface-visibility:hidden;place-items:center;font-size:1em;font-weight:900;line-height:1;letter-spacing:0;color:#6b4508}
 .rexword b::before{content:"";position:absolute;inset:4%;border-radius:50%;border:.035em solid transparent;border-top-color:#fff6e0;transform:rotate(-52deg)}
 .rexword b{text-shadow:.018em .03em 0 #ffeeb4;font-size:.68em;inset:0}
 .rexword.spin>span{animation:letter .95s calc(var(--i)*.13s + .12s) cubic-bezier(.3,.1,.25,1) both}
@@ -520,8 +520,12 @@ html:not(.js) .aform .use{display:none}
 .says b{position:relative;font:900 24px/1 Nunito,system-ui,sans-serif;letter-spacing:.02em}
 .says .caret{width:2.5px;height:26px;border-radius:2px;background:var(--gold3)}
 .says svg{width:44px;height:44px;margin-left:auto;padding:11px;border-radius:50%;background:var(--gold);color:#141414}
-.js .says{visibility:hidden;opacity:0;transform:translateX(-14px) scale(.86);transform-origin:0 70%}
-.js .says.on{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .4s var(--ease-spring)}
+/* before the tap: an empty comment field, so people see there is something to touch */
+.js .says{cursor:pointer;transform-origin:0 70%;transition:transform .4s var(--ease-spring),background-color .2s}
+.js .says:not(.on){background:rgba(250,214,90,.05);box-shadow:inset 0 0 0 1.5px rgba(250,214,90,.38);transform:scale(.94)}
+.js .says:not(.on)::before{visibility:hidden}.js .says:not(.on) :is(b,.sr){visibility:hidden}
+.js .says:not(.on) b{width:0;overflow:hidden}.js .says:not(.on) svg{background:rgba(250,214,90,.14);color:var(--gold2)}
+.js .rexword{cursor:pointer}
 .says.typing b{animation:typed .42s .28s steps(3) both}.says.typing .caret{animation:caret .42s .28s steps(3) both}
 @keyframes typed{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes caret{from{transform:translateX(-52px)}to{transform:none}}

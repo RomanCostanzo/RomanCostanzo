@@ -174,13 +174,15 @@ function bindScroll() {
   if (!guide) { guide = el('i', 'coin guide'); guide.setAttribute('aria-hidden', 'true'); document.body.append(guide); }
   const target = $('#calcScale');
   if (!target) return;
-  let a = null, b = null;
-  const spot = () => { const m = aq.mouth(), r = target.getBoundingClientRect(); a = { x: m.x, y: m.y + scrollY }; b = { x: r.left + r.width * .24, y: r.top + scrollY + r.height * .5 }; };
+  let a = null, b = null, side = null;
+  const ss = (p, f, t) => { const k = clamp((p - f) / (t - f), 0, 1); return k * k * (3 - 2 * k); };
+  const spot = () => { const m = aq.mouth(), r = target.getBoundingClientRect(); a = { x: m.x, y: m.y + scrollY }; b = { x: r.left + r.width * .24, y: r.top + scrollY + r.height * .5 };
+    const w = document.documentElement.clientWidth; side = w < 1000 ? (b.x < w / 2 ? 13 : w - 13) : null; };   // narrow pages: roll down the margin, never over the texts
   const g = ST.create({
     trigger: '#top', start: () => 'bottom 92%', endTrigger: target, end: 'top 45%', scrub: true, onRefresh: spot,
     onUpdate: s => {
       if (!a) spot();
-      const p = s.progress, q = outCubic(p) * .35 + p * .65, x = a.x + (b.x - a.x) * p * p * (3 - 2 * p) + Math.sin(p * Math.PI * 3) * 26 * (1 - p), y = a.y + (b.y - a.y) * q;
+      const p = s.progress, q = outCubic(p) * .35 + p * .65, x = side === null ? a.x + (b.x - a.x) * p * p * (3 - 2 * p) + Math.sin(p * Math.PI * 3) * 26 * (1 - p) : a.x + (side - a.x) * ss(p, 0, .13) + (b.x - side) * ss(p, .9, 1), y = a.y + (b.y - a.y) * q;
       guide.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(p * 540).toFixed(0)}deg) scaleX(${Math.max(.2, Math.abs(Math.cos(p * 14))).toFixed(2)})`;
       guide.style.opacity = p <= .001 || p >= .995 ? 0 : Math.min(1, p * 14, (1 - p) * 60);
       const landed = p > .985;
