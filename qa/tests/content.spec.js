@@ -140,3 +140,12 @@ test('Rex is never squashed for more than 200 ms or 8%', async ({ page }) => {
   }));
   expect(r.worst).toBeLessThan(200); expect(r.min).toBeGreaterThanOrEqual(.92);
 });
+
+test('other sites cannot frame the page, and foreign scripts do not run', async ({ page }) => {
+  const { open, ready } = require('./helpers');
+  const res = await page.request.get('/'), h = res.headers();
+  expect(h['x-frame-options']).toBe('DENY'); expect(h['content-security-policy']).toContain("frame-ancestors 'none'");
+  const errors = await open(page); await ready(page); expect(errors).toEqual([]);
+  await page.evaluate(() => { const s = document.createElement('script'); s.textContent = 'window.__foreign=1'; document.body.append(s); });
+  expect(await page.evaluate(() => window.__foreign)).toBeUndefined();
+});

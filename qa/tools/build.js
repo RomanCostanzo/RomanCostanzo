@@ -20,6 +20,9 @@ const relink = s => s.replace(re, (m, a, n) => a + map.get(n));
 fs.rmSync(dist, { recursive: true, force: true });
 const put = (f, data) => { const p = path.join(dist, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data); };
 [...top, ...files].forEach(f => put(files.includes(f) ? named(f) : f, text(f) ? relink(read(f).toString('utf8')) : read(f)));
+// the page's one inline script is allowed by its fingerprint, worked out again at every build
+const inline = [...fs.readFileSync(path.join(dist, 'index.html'), 'utf8').matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => `'sha256-${crypto.createHash('sha256').update(m[1]).digest('base64')}'`).join(' ');
+fs.writeFileSync(path.join(dist, '_headers'), fs.readFileSync(path.join(dist, '_headers'), 'utf8').replace('INLINE_HASH', inline));
 const used = fs.readFileSync(path.join(dist, 'index.html'), 'utf8') + files.filter(text).map(f => fs.readFileSync(path.join(dist, named(f)), 'utf8')).join('\n');
 const orphan = files.filter(f => !used.includes(path.basename(named(f))));
 // one exact rule per file, so no two cache rules can overlap
